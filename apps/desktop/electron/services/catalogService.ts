@@ -57,10 +57,12 @@ export class CatalogService {
       if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
         throw new Error('URL do catálogo deve usar http:// ou https://');
       }
+      // Cache-busting query param so GitHub Raw CDN returns fresh catalog immediately
+      parsedUrl.searchParams.set('t', String(Date.now()));
 
       const response = await fetch(parsedUrl.toString(), {
         signal: controller.signal,
-        headers: { 'Cache-Control': 'no-cache' },
+        headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' },
       });
 
       if (!response.ok) {

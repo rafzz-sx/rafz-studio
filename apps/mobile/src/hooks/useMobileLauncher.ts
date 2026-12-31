@@ -82,8 +82,11 @@ export function useMobileLauncher() {
 
   const catalogRef = useRef(catalog);
   catalogRef.current = catalog;
+  const catalogUrlRef = useRef(catalogUrl);
+  catalogUrlRef.current = catalogUrl;
 
   const toastSeq = useRef(1);
+  const lastSyncAtRef = useRef(0);
   const inFlightRef = useRef<Set<string>>(new Set());
 
   const pushToast = useCallback((text: string, tone: MobileToast['tone'] = 'info') => {
@@ -128,10 +131,11 @@ export function useMobileLauncher() {
   }, []);
 
   const refreshCatalog = useCallback(
-    async (notify = false, overrideUrl?: string) => {
-      const targetUrl = (overrideUrl ?? catalogUrl).trim();
-      setIsRefreshing(true);
+    async (notify = false, overrideUrl?: string, silent = false) => {
+      const targetUrl = (overrideUrl ?? catalogUrlRef.current).trim();
+      if (!silent) setIsRefreshing(true);
       try {
+        lastSyncAtRef.current = Date.now();
         const net = await Network.getStatus().catch(() => ({ connected: true }));
         if (!net.connected) {
           throw new Error('Sem conexão de rede');
@@ -141,13 +145,14 @@ export function useMobileLauncher() {
         if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
           throw new Error('URL inválida');
         }
+        parsedUrl.searchParams.set('t', String(Date.now()));
 
         const controller = new AbortController();
         const timer = window.setTimeout(() => controller.abort(), 5000);
         try {
           const res = await fetch(parsedUrl.toString(), {
             signal: controller.signal,
-            headers: { 'Cache-Control': 'no-cache' },
+            headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' },
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data: unknown = await res.json();
@@ -188,10 +193,10 @@ export function useMobileLauncher() {
         }
         if (notify) pushToast('Modo Offline — usando último catálogo salvo.', 'warning');
       } finally {
-        setIsRefreshing(false);
+        if (!silent) setIsRefreshing(false);
       }
     },
-    [catalogUrl, pushToast, syncNativeInstalledStates],
+    [pushToast, syncNativeInstalledStates],
   );
 
   useEffect(() => {
@@ -233,13 +238,30 @@ export function useMobileLauncher() {
       ? CapApp.addListener('appStateChange', ({ isActive }) => {
           if (isActive) {
             void syncNativeInstalledStates(catalogRef.current);
+            if (Date.now() - lastSyncAtRef.current >= 15_000) {
+              void refreshCatalog(false, undefined, true);
+            }
           }
         })
       : null;
 
+    const networkPromise = Network.addListener('networkStatusChange', ({ connected }) => {
+      if (connected && Date.now() - lastSyncAtRef.current >= 10_000) {
+        void refreshCatalog(false, undefined, true);
+      }
+    }).catch(() => null);
+
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void refreshCatalog(false, undefined, true);
+      }
+    }, 60_000);
+
     return () => {
       void listenerPromise?.then((h) => h.remove());
       void appStatePromise?.then((h) => h.remove());
+      void networkPromise?.then((h) => h?.remove());
+      window.clearInterval(intervalId);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

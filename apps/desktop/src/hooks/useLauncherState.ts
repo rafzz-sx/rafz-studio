@@ -45,6 +45,7 @@ export function useLauncherState() {
   const inFlightRef = useRef<Set<string>>(new Set());
   const launchingRef = useRef<Set<string>>(new Set());
   const runningRef = useRef<Record<string, boolean>>({});
+  const lastSyncAtRef = useRef<number>(0);
   const toastIdRef = useRef(1);
 
   const setAppRunning = useCallback((appId: string, running: boolean) => {
@@ -61,9 +62,10 @@ export function useLauncherState() {
   }, []);
 
   const refreshCatalog = useCallback(
-    async (notify = false) => {
-      setIsRefreshing(true);
+    async (notify = false, silent = false) => {
+      if (!silent) setIsRefreshing(true);
       try {
+        lastSyncAtRef.current = Date.now();
         const result = await desktopClient.fetchCatalog(true);
         setCatalog(result.catalog);
         setIsOffline(result.isOffline);
@@ -77,11 +79,26 @@ export function useLauncherState() {
           );
         }
       } finally {
-        setIsRefreshing(false);
+        if (!silent) setIsRefreshing(false);
       }
     },
     [pushToast],
   );
+
+  const syncAllSilently = useCallback(async () => {
+    await refreshCatalog(false, true);
+    const updateStatus = await desktopClient.checkSelfUpdate();
+    setSelfUpdateStatus((prev) => {
+      if (
+        prev.state !== 'available' &&
+        updateStatus.state === 'available' &&
+        updateStatus.version
+      ) {
+        pushToast(`Nova versão do Rafz Studio disponível: v${updateStatus.version}`, 'info');
+      }
+      return updateStatus;
+    });
+  }, [pushToast, refreshCatalog]);
 
   useEffect(() => {
     void (async () => {
@@ -106,11 +123,29 @@ export function useLauncherState() {
       setSelfUpdateStatus(status);
     });
 
+    // Automatic silent sync every 60s, on window focus (15s cooldown), and when back online
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void syncAllSilently();
+      }
+    }, 60_000);
+
+    const handleFocusOrOnline = () => {
+      if (Date.now() - lastSyncAtRef.current < 15_000) return;
+      void syncAllSilently();
+    };
+
+    window.addEventListener('focus', handleFocusOrOnline);
+    window.addEventListener('online', handleFocusOrOnline);
+
     return () => {
       offProgress();
       offUpdate();
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', handleFocusOrOnline);
+      window.removeEventListener('online', handleFocusOrOnline);
     };
-  }, [refreshCatalog]);
+  }, [refreshCatalog, syncAllSilently]);
 
   // Monitor launched Windows executables so "Em execução" resets automatically when the game closes
   useEffect(() => {

@@ -230,7 +230,23 @@ function main() {
   execFileSync('git', ['-C', ROOT, 'commit', '-m', `release(launcher): v${version}`], {
     stdio: 'inherit',
   });
-  execFileSync('git', ['-C', ROOT, 'push', 'origin', 'main'], { stdio: 'inherit' });
+  execFileSync(
+    'git',
+    [
+      '-C',
+      ROOT,
+      '-c',
+      'credential.helper=',
+      '-c',
+      'credential.helper=!gh auth git-credential',
+      '-c',
+      'http.postBuffer=524288000',
+      'push',
+      'origin',
+      'main',
+    ],
+    { stdio: 'inherit' },
+  );
 
   console.log(`\nRafz Studio v${version} publicado! Todos os launchers já detectarão a atualização automaticamente.`);
 }
