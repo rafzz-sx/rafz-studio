@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T19:25:00Z",
+  "updatedAt": "2026-12-31T22:02:12.663Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -39,23 +39,42 @@
       "category": "game",
       "genre": "FPS Tático CQB Co-op • Godot 4.8",
       "tagline": "Operações táticas CQB com arsenal realista, IA em esquadrão e física Jolt.",
-      "description": "FPS tático desenvolvido em Godot 4.8 (Forward+) com 3 missões operacionais (Blacksite 04, Penthouse Ops e Sublevel B2), 8 armas táticas calibradas (AK-74M, M4A1 Tactical, MK18C, G36C, SCAR-L, P9, USP .45 e Desert Eagle .50), vidros quebráveis, superfícies penetráveis, IA coordenada pelo SquadDirector, ragdoll físico e suporte a lobby cooperativo.",
+      "description": "FPS tático desenvolvido em Godot 4.8 (Forward+) com 3 missões operacionais extensas de 7 setores (Blacksite 04, Penthouse Ops e Sublevel B2, até 130m), abertura tática stealth, arsenal calibrado, vidros quebráveis, superfícies penetráveis, IA coordenada pelo SquadDirector, física realista de passos, ragdoll direcional e suporte a lobby cooperativo.",
       "accentColor": "#FF4655",
       "accentSecondary": "#FF8A65",
       "bannerUrl": "",
       "iconUrl": "",
-      "tags": ["FPS Tático", "CQB Co-op", "Godot 4.8", "3D"],
+      "tags": [
+        "FPS Tático",
+        "CQB Co-op",
+        "Godot 4.8",
+        "3D"
+      ],
       "featured": true,
       "platforms": {
         "windows": {
-          "latestVersion": "1.0.0",
+          "latestVersion": "1.1.0",
           "executableRelativePath": "AntiMafia.exe",
-          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/v1.0.0/anti-mafia-1.0.0-win.zip",
-          "fileSizeBytes": 192838854,
-          "sha256": "237854d935163beba2ce2b4b662239d92f2c5166ac04c9bcf7d9357a127de14a",
-          "preservePaths": ["user/saves", "user/settings.cfg"],
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/anti-mafia-v1.1.0/anti-mafia-1.1.0-win.zip",
+          "fileSizeBytes": 194417635,
+          "sha256": "555722a623ee5f2b23d80f6a0fff664c4e566b4c7b3a8b00751fdecdc1b14e45",
+          "preservePaths": [
+            "user/saves",
+            "user/settings.cfg"
+          ],
           "minOsVersion": "Windows 10 64-bit",
           "releases": [
+            {
+              "version": "1.1.0",
+              "releaseDate": "2026-12-31",
+              "title": "Expansão Extrema (7 Setores), Abertura Stealth e Correção de Paredes Invisíveis",
+              "highlights": [
+                "Eliminadas todas as paredes invisíveis na transição Setor D -> Setor E nos 3 mapas (Blacksite 04, Penthouse Ops e Sublevel B2).",
+                "Expansão extrema dos 3 mapas para 7 setores táticos (A a G, até 130m de extensão) com salas de flanco, vidros quebráveis e cobertura CQB.",
+                "Abertura 100% stealth: início e primeira sala à frente livres de inimigos para reconhecimento, com 17 bots Solo / 30 Co-op distribuídos do meio ao clímax final.",
+                "Física realista de passos e inércia lateral (A/D) no jogador, bots e aliados Co-op, além de iluminação inicial aprimorada."
+              ]
+            },
             {
               "version": "1.0.0",
               "releaseDate": "2026-12-31",
@@ -81,7 +100,12 @@
       "accentSecondary": "#F59E0B",
       "bannerUrl": "",
       "iconUrl": "",
-      "tags": ["Fórmula 1", "Monza 1:1", "Simulação", "Multiplayer"],
+      "tags": [
+        "Fórmula 1",
+        "Monza 1:1",
+        "Simulação",
+        "Multiplayer"
+      ],
       "platforms": {
         "windows": {
           "latestVersion": "1.0.0",
@@ -89,7 +113,10 @@
           "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/v1.0.0/f1-monza-simulator-1.0.0-win.zip",
           "fileSizeBytes": 311080301,
           "sha256": "ed958e9aa0dfb9b15e94061368fd55a7c2dcf6b96b8e91dca304e52e0d10da04",
-          "preservePaths": ["profiles", "telemetry/setups.json"],
+          "preservePaths": [
+            "profiles",
+            "telemetry/setups.json"
+          ],
           "minOsVersion": "Windows 10 64-bit",
           "releases": [
             {
@@ -117,7 +144,12 @@
       "accentSecondary": "#818CF8",
       "bannerUrl": "",
       "iconUrl": "",
-      "tags": ["Stockfish 19", "Chess.com", "Offline", "Multiplataforma"],
+      "tags": [
+        "Stockfish 19",
+        "Chess.com",
+        "Offline",
+        "Multiplataforma"
+      ],
       "platforms": {
         "windows": {
           "latestVersion": "1.0.0",
@@ -125,7 +157,10 @@
           "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/v1.0.0/chess-assist-1.0.0-win.zip",
           "fileSizeBytes": 89055927,
           "sha256": "aa900d01093beb2bef65bd52585f87f4493f4368e07d7b918e6545c635eb408a",
-          "preservePaths": ["data", "config.json"],
+          "preservePaths": [
+            "data",
+            "config.json"
+          ],
           "minOsVersion": "Windows 10 64-bit",
           "releases": [
             {
