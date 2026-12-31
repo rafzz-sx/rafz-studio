@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T23:00:54.267Z",
+  "updatedAt": "2026-12-31T23:35:05.909Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -229,6 +229,60 @@
               ]
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "brasil-vpn-guardian",
+      "name": "Brasil VPN Guardian",
+      "category": "tool",
+      "genre": "VPN & Privacidade • OpenVPN + Wintun",
+      "tagline": "Túnel OpenVPN criptografado com filtro SP/BR (sem RJ), Kill Switch real, telemetria ao vivo e Motion Design.",
+      "description": "Cliente VPN multiplataforma (Windows e Android) focado em privacidade, desempenho e visual tático de alta precisão. Conta com núcleo orbital animado (60 FPS), gráfico Bezier de velocidade em tempo real, cofre de IP com cópia em 1 clique, diretório pesquisável com filtro por país/protocolo TCP e favoritos, filtro geográfico brasileiro (prioridade São Paulo, exclusão automática do Rio de Janeiro), failover automático, proteção contra vazamento de DNS/IPv6 e Kill Switch real via Firewall no Windows e OpenVPN 3 nativo (VpnService) no Android.",
+      "accentColor": "#10B981",
+      "accentSecondary": "#06B6D4",
+      "bannerUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/assets/brasil-vpn-guardian-banner.svg",
+      "iconUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/assets/brasil-vpn-guardian-icon.svg",
+      "tags": [
+        "VPN",
+        "OpenVPN",
+        "Privacidade",
+        "SP/BR",
+        "Multiplataforma"
+      ],
+      "featured": true,
+      "platforms": {
+        "windows": {
+          "latestVersion": "2.0.0",
+          "executableRelativePath": "BrasilVPNGuardian.exe",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/brasil-vpn-guardian-v2.0.0/brasil-vpn-guardian-2.0.0-win.zip",
+          "fileSizeBytes": 60471521,
+          "sha256": "57085afdf96f0d920e43b42c4377c980ae20fb6d217c3cdadbef286b70cadab1",
+          "preservePaths": [],
+          "minOsVersion": "Windows 10 64-bit",
+          "releases": [
+            {
+              "version": "2.0.0",
+              "releaseDate": "2026-12-31",
+              "title": "Brasil VPN Guardian v2.0 — Redesign Motion & Motor OpenVPN 2.7",
+              "highlights": [
+                "Novo design Tactical Obsidian com OrbitalPowerCore animado em 60 FPS e ícones vetoriais SVG",
+                "Gráfico Bezier de velocidade em tempo real, cronômetro de sessão e cofre de IP com cópia em 1 clique",
+                "Kill Switch corrigido com faixas IPv4 complementares reais no Firewall do Windows e restauração fiel de DNS",
+                "Compatibilidade total OpenVPN 2.7 (data-ciphers + block-outside-dns), failover automático, favoritos, busca, filtro TCP/países e bandeja do sistema"
+              ]
+            }
+          ]
+        },
+        "android": {
+          "latestVersion": "2.0.0",
+          "versionCode": 1,
+          "packageId": "com.rafz.brasilvpnguardian",
+          "downloadUrl": "",
+          "fileSizeBytes": 0,
+          "sha256": "",
+          "minSdk": 24,
+          "releases": []
         }
       }
     }
