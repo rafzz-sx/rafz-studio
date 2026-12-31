@@ -84,10 +84,33 @@ function main() {
     .replace(/versionName\s+"[^"]+"/, `versionName "${version}"`);
   fs.writeFileSync(ANDROID_GRADLE_PATH, gradle, 'utf8');
 
+  const releaseDir = path.join(ROOT, 'apps', 'desktop', 'release');
+  const buildOutName = `release-v${version}`;
+  const buildOutDir = path.join(ROOT, 'apps', 'desktop', buildOutName);
+
   // 3. Build Desktop Setup .exe and Mobile Signed Release .apk
   if (!args['skip-desktop']) {
     console.log(`\n[1/4] Compilando Rafz Studio Desktop v${version}...`);
-    execSync('npm run dist:desktop', { cwd: ROOT, stdio: 'inherit' });
+    execSync('npm run build:desktop', { cwd: ROOT, stdio: 'inherit' });
+    execSync(
+      `npx --workspace=@rafz/desktop electron-builder --win --config.directories.output=${buildOutName}`,
+      { cwd: ROOT, stdio: 'inherit' },
+    );
+    fs.mkdirSync(releaseDir, { recursive: true });
+    for (const fileName of [
+      `Rafz-Studio-Setup-${version}-x64.exe`,
+      `Rafz-Studio-Portable-${version}-x64.exe`,
+    ]) {
+      const src = path.join(buildOutDir, fileName);
+      if (fs.existsSync(src)) {
+        fs.copyFileSync(src, path.join(releaseDir, fileName));
+      }
+    }
+    try {
+      fs.rmSync(buildOutDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+    } catch {
+      // Windows Defender pode segurar brevemente o app.asar; pasta temporária é ignorada pelo git.
+    }
   } else {
     console.log(`\n[1/4] Usando Rafz Studio Desktop v${version} já compilado.`);
   }

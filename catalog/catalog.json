@@ -1,19 +1,29 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T22:13:56.589Z",
+  "updatedAt": "2026-12-31T22:34:54.486Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
       "appId": "rafz-studio-mobile",
       "name": "Rafz Studio Mobile",
       "packageId": "com.rafz.studio",
-      "latestVersion": "1.0.1",
-      "versionCode": 10001,
+      "latestVersion": "1.0.2",
+      "versionCode": 10002,
       "minSdk": 24,
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.1/rafz-studio-mobile-1.0.1.apk",
-      "fileSizeBytes": 3133806,
-      "sha256": "6c43c14be6c8f5eb99e8e129e2e1456d710d82c0259bdb2bdf27b0de4ad6596b",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.2/rafz-studio-mobile-1.0.2.apk",
+      "fileSizeBytes": 10542090,
+      "sha256": "4e665a598d6e4453ff651cd4f8b6e6e0d183d9a44ca6b6d2191dc5004529b089",
       "releases": [
+        {
+          "version": "1.0.2",
+          "versionCode": 10002,
+          "releaseDate": "2026-12-31",
+          "title": "Rafz Studio Mobile v1.0.2",
+          "highlights": [
+            "Nova capa oficial 3D e ícones atualizados no Windows e Android",
+            "Splash screen escura oficial no aplicativo mobile"
+          ]
+        },
         {
           "version": "1.0.1",
           "versionCode": 10001,
@@ -38,11 +48,11 @@
       ]
     },
     "desktop": {
-      "latestVersion": "1.0.1",
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.1/Rafz-Studio-Setup-1.0.1-x64.exe",
-      "fileSizeBytes": 84676973,
-      "sha256": "94f7fd56d8ba6d54a779daa0312f77f582ad064f6cbc1688642969e004f89913",
-      "releaseNotes": "Auto-update integrado com 1 clique sem precisar reinstalar|Interface mais limpa sem exibição do diretório interno dos jogos"
+      "latestVersion": "1.0.2",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.2/Rafz-Studio-Setup-1.0.2-x64.exe",
+      "fileSizeBytes": 85611089,
+      "sha256": "219b3c0cd5f5516be1bc6b5264fc54bb41b2cce997c8e49e9d960660d0c11041",
+      "releaseNotes": "Nova capa oficial 3D e ícones atualizados no Windows e Android|Splash screen escura oficial no aplicativo mobile"
     }
   },
   "apps": [
