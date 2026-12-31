@@ -1,3 +1,5 @@
+import { RAFZ_BRAND_LOGO_DATA_URI } from './brandLogoData';
+
 function svgToDataUri(svg: string): string {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg.trim())}`;
 }
@@ -169,17 +171,5 @@ export const ARTWORK = {
       <circle cx="124" cy="76" r="5" fill="#38BDF8"/>
     </svg>
   `),
-  rafzLogo: svgToDataUri(`
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
-      <defs>
-        <linearGradient id="rg" x1="20" y1="16" x2="236" y2="240" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#8B5CF6"/>
-          <stop offset="1" stop-color="#38BDF8"/>
-        </linearGradient>
-      </defs>
-      <rect width="256" height="256" rx="60" fill="#11131A"/>
-      <rect x="6" y="6" width="244" height="244" rx="54" stroke="url(#rg)" stroke-width="6"/>
-      <path d="M74 188 V68 H138 C166 68 184 84 184 108 C184 128 172 142 152 146 L186 188 H150 L120 148 H104 V188 H74 Z M104 124 H134 C146 124 154 118 154 108 C154 98 146 92 134 92 H104 V124 Z" fill="url(#rg)"/>
-    </svg>
-  `),
+  rafzLogo: RAFZ_BRAND_LOGO_DATA_URI,
 } as const;

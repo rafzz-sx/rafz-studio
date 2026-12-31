@@ -10,6 +10,7 @@ files:
   - dist/**/*
   - dist-electron/**/*
   - build/icon.png
+  - build/icon.ico
   - package.json
 win:
   signAndEditExecutable: false
@@ -20,9 +21,12 @@ win:
     - target: portable
       arch:
         - x64
-  icon: build/icon.png
+  icon: build/icon.ico
 nsis:
   artifactName: "Rafz-Studio-Setup-${version}-x64.${ext}"
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true
