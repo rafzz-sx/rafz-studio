@@ -9,6 +9,7 @@ Launcher unificado multiplataforma em **Monorepo** (`npm workspaces`) para distr
 | **ANTI MAFIA** | `anti-mafia` | Windows (`AntiMafia.exe`) | `C:\Projetos\jogo` |
 | **F1 Monza Simulator** | `f1-monza-simulator` | Windows (`F1_Monza_Simulator.exe`) | `C:\Projetos\jogo-corrida` |
 | **Chess Assist** | `chess-assist` | Windows (`ChessAssist.exe`) + Android (`com.chessassist.app`) | `C:\Users\perei\OneDrive\Documentos\VSCODE\chess_assistant` |
+| **Brasil VPN Guardian** | `brasil-vpn-guardian` | Windows (`BrasilVPNGuardian.exe`) + Android (`com.rafz.brasilvpnguardian`) | `C:\Users\perei\OneDrive\Documentos\VSCODE\programa` |
 
 Cada pasta acima contém um guia `RAFZ_STUDIO_PUBLISH.md` com o comando exato de publicação de novas versões.
 

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#051B1A"/>
+      <stop offset="48%" stop-color="#09111F"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(910 340) rotate(140) scale(520 360)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="52%" stop-color="#06B6D4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldStroke" x1="780" y1="150" x2="1040" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="gridFade" x1="640" y1="220" x2="640" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#10B981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <g stroke="url(#gridFade)" stroke-width="1">
+    <path d="M0 440 H1280 M0 510 H1280 M0 585 H1280 M0 665 H1280"/>
+    <path d="M910 340 L240 720 M910 340 L500 720 M910 340 L760 720 M910 340 L1020 720 M910 340 L1280 720"/>
+  </g>
+  <!-- Orbital Telemetry Rings -->
+  <g transform="translate(910 340)">
+    <circle r="210" stroke="#34D399" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="10 14"/>
+    <circle r="172" stroke="#06B6D4" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="160 80"/>
+    <circle r="136" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+    <circle cx="150" cy="-84" r="6" fill="#38BDF8"/>
+    <circle cx="-164" cy="54" r="4.5" fill="#34D399"/>
+    <!-- Core Shield -->
+    <path d="M0 -116 L96 -78 V-2 C96 62 55 112 0 132 C-55 112 -96 62 -96 -2 V-78 L0 -116 Z"
+          fill="#091D2A" stroke="url(#shieldStroke)" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M0 -62 L52 -2 L0 58 L-52 -2 L0 -62 Z"
+          fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="0" cy="-2" r="14" fill="#06B6D4" fill-opacity="0.28" stroke="#38BDF8" stroke-width="2.5"/>
+    <circle cx="0" cy="-2" r="5" fill="#F8FAFC"/>
+  </g>
+  <!-- Telemetry Wave -->
+  <path d="M680 610 C740 605, 770 560, 825 572 C880 584, 920 515, 985 528 C1050 540, 1110 470, 1210 486"
+        stroke="#06B6D4" stroke-opacity="0.55" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M680 632 C760 625, 810 595, 870 602 C930 609, 980 568, 1055 574 C1120 578, 1165 540, 1210 548"
+        stroke="#818CF8" stroke-opacity="0.4" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

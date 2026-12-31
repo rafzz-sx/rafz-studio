@@ -27,6 +27,7 @@ function hydrateArtwork(catalog: CatalogDocument): CatalogDocument {
     'anti-mafia': { banner: ARTWORK.shooterBanner, icon: ARTWORK.shooterIcon },
     'f1-monza-simulator': { banner: ARTWORK.racingBanner, icon: ARTWORK.racingIcon },
     'chess-assist': { banner: ARTWORK.chessBanner, icon: ARTWORK.chessIcon },
+    'brasil-vpn-guardian': { banner: ARTWORK.vpnBanner, icon: ARTWORK.vpnIcon },
   };
 
   return {

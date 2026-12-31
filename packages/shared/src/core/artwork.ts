@@ -171,5 +171,39 @@ export const ARTWORK = {
       <circle cx="124" cy="76" r="5" fill="#38BDF8"/>
     </svg>
   `),
+  vpnBanner: svgToDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#051B1A"/>
+          <stop offset="0.48" stop-color="#09111F"/>
+          <stop offset="1" stop-color="#060911"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(910 340) rotate(140) scale(520 360)">
+          <stop offset="0" stop-color="#10B981" stop-opacity="0.45"/>
+          <stop offset="0.52" stop-color="#06B6D4" stop-opacity="0.14"/>
+          <stop offset="1" stop-color="#06B6D4" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1280" height="720" fill="url(#bg)"/>
+      <rect width="1280" height="720" fill="url(#glow)"/>
+      <g transform="translate(910 340)">
+        <circle r="210" stroke="#34D399" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="10 14"/>
+        <circle r="172" stroke="#06B6D4" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="160 80"/>
+        <path d="M0 -116 L96 -78 V-2 C96 62 55 112 0 132 C-55 112 -96 62 -96 -2 V-78 L0 -116 Z" fill="#091D2A" stroke="#34D399" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M0 -62 L52 -2 L0 58 L-52 -2 L0 -62 Z" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="0" cy="-2" r="14" fill="#06B6D4" fill-opacity="0.28" stroke="#38BDF8" stroke-width="2.5"/>
+      </g>
+    </svg>
+  `),
+  vpnIcon: svgToDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+      <rect width="256" height="256" rx="56" fill="#062825"/>
+      <rect x="4" y="4" width="248" height="248" rx="52" stroke="#34D399" stroke-opacity="0.55" stroke-width="3"/>
+      <path d="M128 46L192 72V124C192 167 165 201 128 214C91 201 64 167 64 124V72L128 46Z" fill="#0B1E2D" stroke="#34D399" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M128 84L164 124L128 164L92 124L128 84Z" fill="#10B981" fill-opacity="0.24" stroke="#06B6D4" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="128" cy="124" r="14" fill="#38BDF8"/>
+    </svg>
+  `),
   rafzLogo: RAFZ_BRAND_LOGO_DATA_URI,
 } as const;
