@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Rafz Studio</string>
+    <string name="title_activity_main">Rafz Studio</string>
+    <string name="package_name">com.rafz.studio</string>
+    <string name="custom_url_scheme">com.rafz.studio</string>
+</resources>

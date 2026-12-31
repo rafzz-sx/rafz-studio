@@ -1,0 +1,37 @@
+appId: com.rafz.studio.desktop
+productName: Rafz Studio
+electronVersion: 33.4.11
+npmRebuild: false
+copyright: Copyright © 2026 Rafz Studio
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - build/icon.png
+  - package.json
+win:
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.png
+nsis:
+  artifactName: "Rafz-Studio-Setup-${version}-x64.${ext}"
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Rafz Studio
+portable:
+  artifactName: "Rafz-Studio-Portable-${version}-x64.${ext}"
+publish:
+  provider: github
+  owner: rafzz-sx
+  repo: rafz-studio

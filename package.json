@@ -1,0 +1,26 @@
+{
+  "name": "rafz-studio-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rafz Studio unified cross-platform launcher monorepo (Windows Electron + Android Capacitor)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace=@rafz/shared run build",
+    "dev:desktop": "npm run build:shared && npm --workspace=@rafz/desktop run dev",
+    "build:desktop": "npm run build:shared && npm --workspace=@rafz/desktop run build",
+    "dist:desktop": "npm run build:shared && npm --workspace=@rafz/desktop run dist",
+    "dev:mobile": "npm run build:shared && npm --workspace=@rafz/mobile run dev",
+    "build:mobile": "npm run build:shared && npm --workspace=@rafz/mobile run build",
+    "sync:mobile": "npm run build:mobile && npm --workspace=@rafz/mobile run cap:sync",
+    "typecheck": "npm run build:shared && npm --workspace=@rafz/shared run typecheck && npm --workspace=@rafz/desktop run typecheck && npm --workspace=@rafz/mobile run typecheck",
+    "test": "npm run build:shared && npm --workspace=@rafz/shared run test",
+    "build": "npm run build:shared && npm --workspace=@rafz/desktop run build && npm --workspace=@rafz/mobile run build"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
