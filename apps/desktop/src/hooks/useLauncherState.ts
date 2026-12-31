@@ -36,7 +36,10 @@ export function useLauncherState() {
   const [selectedAppId, setSelectedAppId] = useState<string>(MOCK_CATALOG.apps[0].id);
   const [showAllPlatforms, setShowAllPlatforms] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [selfUpdateStatus, setSelfUpdateStatus] = useState<SelfUpdateStatus>({ state: 'idle' });
+  const [selfUpdateStatus, setSelfUpdateStatus] = useState<SelfUpdateStatus>({
+    state: 'idle',
+    currentVersion: '1.0.1',
+  });
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const inFlightRef = useRef<Set<string>>(new Set());
@@ -82,13 +85,18 @@ export function useLauncherState() {
 
   useEffect(() => {
     void (async () => {
-      const [loadedSettings, loadedInstalled] = await Promise.all([
+      const [loadedSettings, loadedInstalled, launcherVersion] = await Promise.all([
         desktopClient.getSettings(),
         desktopClient.getInstalledApps(),
+        desktopClient.getLauncherVersion(),
       ]);
       setSettings(loadedSettings);
       setInstalledApps(loadedInstalled);
+      setSelfUpdateStatus((prev) => ({ ...prev, currentVersion: launcherVersion }));
       await refreshCatalog(false);
+      // Silent automatic check for launcher self-updates on startup
+      const updateStatus = await desktopClient.checkSelfUpdate();
+      setSelfUpdateStatus(updateStatus);
     })();
 
     const offProgress = desktopClient.onTransferProgress((progress) => {
@@ -353,7 +361,20 @@ export function useLauncherState() {
   const checkSelfUpdate = useCallback(async () => {
     const status = await desktopClient.checkSelfUpdate();
     setSelfUpdateStatus(status);
-    if (status.message) pushToast(status.message, 'info');
+    if (status.message) {
+      pushToast(
+        status.message,
+        status.state === 'available' ? 'success' : status.state === 'error' ? 'error' : 'info',
+      );
+    }
+  }, [pushToast]);
+
+  const installSelfUpdate = useCallback(async () => {
+    const status = await desktopClient.installSelfUpdate();
+    setSelfUpdateStatus(status);
+    if (status.state === 'error' && status.message) {
+      pushToast(status.message, 'error');
+    }
   }, [pushToast]);
 
   return {
@@ -384,6 +405,7 @@ export function useLauncherState() {
     uninstallApp,
     selfUpdateStatus,
     checkSelfUpdate,
+    installSelfUpdate,
     toasts,
     pushToast,
   };

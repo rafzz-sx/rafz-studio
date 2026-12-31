@@ -58,8 +58,14 @@ const installer = new InstallerService(
   (progress: TransferProgress) => sendToRenderer('transfer:progress', progress),
 );
 
-const selfUpdater = new SelfUpdaterService((status: SelfUpdateStatus) =>
-  sendToRenderer('updater:status', status),
+const selfUpdater = new SelfUpdaterService(
+  catalogService,
+  downloadService,
+  storage,
+  () => {
+    isQuitting = true;
+  },
+  (status: SelfUpdateStatus) => sendToRenderer('updater:status', status),
 );
 
 function getIconPath(): string {
@@ -276,8 +282,9 @@ function registerIpcHandlers(): void {
     };
   });
 
+  ipcMain.handle('updater:version', () => selfUpdater.getCurrentVersion());
   ipcMain.handle('updater:check', () => selfUpdater.check());
-  ipcMain.handle('updater:install', () => selfUpdater.quitAndInstall());
+  ipcMain.handle('updater:install', () => selfUpdater.downloadAndInstall());
 }
 
 if (hasSingleInstanceLock) {

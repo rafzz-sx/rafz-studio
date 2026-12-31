@@ -242,9 +242,11 @@ export function AppDetailTabs({ app, plan, installed, onCopy }: AppDetailTabsPro
               </div>
             </div>
             <div>
-              <span className="text-xs font-medium text-[#9BA3B4]">Diretório de instalação</span>
-              <div className="font-mono-tech mt-1 truncate text-sm text-[#F3F5F9]">
-                {installed?.installDir ?? 'Ainda não instalado neste dispositivo'}
+              <span className="text-xs font-medium text-[#9BA3B4]">Status</span>
+              <div className="font-mono-tech mt-1 text-sm text-[#F3F5F9]">
+                {installed
+                  ? `Instalado (${formatVersion(installed.version)})`
+                  : 'Não instalado neste dispositivo'}
               </div>
             </div>
           </div>

@@ -57,16 +57,21 @@ export interface SelfUpdateMobileEntry extends AndroidArtifact {
   name: string;
 }
 
+export interface SelfUpdateDesktopEntry {
+  latestVersion: string;
+  downloadUrl: string;
+  fileSizeBytes: number;
+  sha256: string;
+  releaseNotes: string;
+}
+
 export interface CatalogDocument {
   schemaVersion: number;
   updatedAt: string;
   publisher: string;
   selfUpdate?: {
     mobile?: SelfUpdateMobileEntry;
-    desktop?: {
-      latestVersion: string;
-      releaseNotes: string;
-    };
+    desktop?: SelfUpdateDesktopEntry;
   };
   apps: CatalogApp[];
 }

@@ -38,11 +38,16 @@ export interface SelfUpdateStatus {
     | 'available'
     | 'not-available'
     | 'downloading'
-    | 'downloaded'
-    | 'error'
-    | 'dev-mode';
+    | 'verifying'
+    | 'installing'
+    | 'error';
+  currentVersion: string;
   version?: string;
+  releaseNotes?: string;
+  fileSizeBytes?: number;
   progress?: number;
+  speedBytesPerSec?: number;
+  etaSeconds?: number;
   message?: string;
 }
 
@@ -82,9 +87,10 @@ export interface RafzDesktopAPI {
   hashLocalFile: (filePath: string) => Promise<FileHashResult>;
   getPathForFile: (file: File) => string | null;
 
-  // Self-updater (electron-updater)
+  // Self-updater (1-click in-app launcher update)
+  getLauncherVersion: () => Promise<string>;
   checkSelfUpdate: () => Promise<SelfUpdateStatus>;
-  installSelfUpdate: () => Promise<void>;
+  installSelfUpdate: () => Promise<SelfUpdateStatus>;
 
   // Events
   onTransferProgress: (listener: (progress: TransferProgress) => void) => () => void;

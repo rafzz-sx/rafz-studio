@@ -168,17 +168,28 @@ export const desktopClient: RafzDesktopAPI = {
     return null;
   },
 
+  getLauncherVersion: async () => {
+    if (window.rafzDesktop) return window.rafzDesktop.getLauncherVersion();
+    return '1.0.1';
+  },
+
   checkSelfUpdate: async (): Promise<SelfUpdateStatus> => {
     if (window.rafzDesktop) return window.rafzDesktop.checkSelfUpdate();
     return {
-      state: 'dev-mode',
-      version: '1.0.0',
-      message: 'Auto-update via electron-updater disponível na build empacotada (.exe).',
+      state: 'not-available',
+      currentVersion: '1.0.1',
+      version: '1.0.1',
+      message: 'Rafz Studio v1.0.1 já está atualizado.',
     };
   },
 
-  installSelfUpdate: async () => {
+  installSelfUpdate: async (): Promise<SelfUpdateStatus> => {
     if (window.rafzDesktop) return window.rafzDesktop.installSelfUpdate();
+    return {
+      state: 'idle',
+      currentVersion: '1.0.1',
+      message: 'Atualização automática disponível no aplicativo Windows.',
+    };
   },
 
   onTransferProgress: (listener) => {

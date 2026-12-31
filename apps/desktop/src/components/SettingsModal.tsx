@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { SPRING_SHEET } from '@rafz/shared/ui';
-import { RefreshCw, Save, Settings, X } from 'lucide-react';
+import { ArrowUpCircle, Loader2, RefreshCw, Save, Settings, X } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 import type { LauncherSettings, SelfUpdateStatus } from '../../electron/ipc/types';
 
@@ -12,6 +12,7 @@ interface SettingsModalProps {
   selfUpdateStatus: SelfUpdateStatus;
   onSaveSettings: (partial: Partial<LauncherSettings>) => void;
   onCheckSelfUpdate: () => void;
+  onInstallSelfUpdate: () => void;
 }
 
 export function SettingsModal({
@@ -22,22 +23,25 @@ export function SettingsModal({
   selfUpdateStatus,
   onSaveSettings,
   onCheckSelfUpdate,
+  onInstallSelfUpdate,
 }: SettingsModalProps) {
   const [catalogUrl, setCatalogUrl] = useState(settings.catalogUrl);
-  const [installRoot, setInstallRoot] = useState(settings.installRoot);
   const [minimizeToTray, setMinimizeToTray] = useState(settings.minimizeToTray);
   const [validationError, setValidationError] = useState<string | null>(null);
 
   useEffect(() => {
     setCatalogUrl(settings.catalogUrl);
-    setInstallRoot(settings.installRoot);
     setMinimizeToTray(settings.minimizeToTray);
     setValidationError(null);
   }, [settings, open]);
 
+  const isUpdatingLauncher =
+    selfUpdateStatus.state === 'downloading' ||
+    selfUpdateStatus.state === 'verifying' ||
+    selfUpdateStatus.state === 'installing';
+
   const handleSave = () => {
     const trimmedUrl = catalogUrl.trim();
-    const trimmedRoot = installRoot.trim();
     try {
       const parsed = new URL(trimmedUrl);
       if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
@@ -48,14 +52,9 @@ export function SettingsModal({
       setValidationError('Informe uma URL válida para o catalog.json.');
       return;
     }
-    if (!trimmedRoot) {
-      setValidationError('Informe um diretório raiz de instalação válido.');
-      return;
-    }
 
     onSaveSettings({
       catalogUrl: trimmedUrl,
-      installRoot: trimmedRoot,
       minimizeToTray,
     });
     onClose();
@@ -125,18 +124,6 @@ export function SettingsModal({
                 </span>
               </label>
 
-              <label className="block text-xs text-[#9BA3B4]">
-                Diretório de instalação dos jogos e apps
-                <input
-                  value={installRoot}
-                  onChange={(e) => {
-                    setInstallRoot(e.target.value);
-                    setValidationError(null);
-                  }}
-                  className="font-mono-tech mt-1.5 w-full rounded-xl border border-white/[0.1] bg-[#08090C] px-3 py-2 text-xs text-[#F3F5F9]"
-                />
-              </label>
-
               {validationError && (
                 <p className="rounded-xl border border-red-400/35 bg-red-500/15 px-3 py-2 text-xs text-red-200">
                   {validationError}
@@ -151,23 +138,61 @@ export function SettingsModal({
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0B0D13] p-4">
-                <div>
-                  <div className="text-xs font-semibold text-[#F3F5F9]">
-                    Atualização do Rafz Studio
+              <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-[#0B0D13] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#F3F5F9]">
+                      <span>Atualização do Rafz Studio</span>
+                      <span className="font-mono-tech rounded border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-[#9BA3B4]">
+                        v{selfUpdateStatus.currentVersion}
+                      </span>
+                    </div>
+                    <div className="mt-1 text-[11px] text-[#9BA3B4]">
+                      {selfUpdateStatus.message ?? 'Atualize o launcher sem precisar baixar manualmente.'}
+                    </div>
+                    {selfUpdateStatus.releaseNotes && selfUpdateStatus.state === 'available' && (
+                      <div className="mt-1 text-[11px] text-violet-200/90">
+                        {selfUpdateStatus.releaseNotes}
+                      </div>
+                    )}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-[#9BA3B4]">
-                    {selfUpdateStatus.message ?? 'Versão 1.0.0 instalada.'}
-                  </div>
+
+                  {selfUpdateStatus.state === 'available' ? (
+                    <button
+                      type="button"
+                      onClick={onInstallSelfUpdate}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-violet-500 px-3.5 py-2 text-xs font-semibold text-white transition-[filter] hover:brightness-110"
+                    >
+                      <ArrowUpCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      Atualizar para v{selfUpdateStatus.version}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={isUpdatingLauncher || selfUpdateStatus.state === 'checking'}
+                      onClick={onCheckSelfUpdate}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.06] px-3 py-2 text-xs font-medium text-[#F3F5F9] hover:bg-white/[0.12] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {isUpdatingLauncher || selfUpdateStatus.state === 'checking' ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      {isUpdatingLauncher ? 'Atualizando...' : 'Verificar'}
+                    </button>
+                  )}
                 </div>
-                <button
-                  type="button"
-                  onClick={onCheckSelfUpdate}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.06] px-3 py-2 text-xs font-medium text-[#F3F5F9] hover:bg-white/[0.12]"
-                >
-                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                  Verificar
-                </button>
+
+                {isUpdatingLauncher && (
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                    <div
+                      className="shimmer-bar relative h-full rounded-full bg-violet-500 transition-[width] duration-200"
+                      style={{
+                        width: `${Math.max(4, Math.min(100, selfUpdateStatus.progress ?? 0))}%`,
+                      }}
+                    />
+                  </div>
+                )}
               </div>
             </div>
 

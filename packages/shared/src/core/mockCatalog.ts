@@ -35,8 +35,12 @@ export const MOCK_CATALOG: CatalogDocument = {
       ],
     },
     desktop: {
-      latestVersion: '1.0.0',
-      releaseNotes: 'Lançamento oficial v1.0.0 do Rafz Studio para Windows.',
+      latestVersion: '1.0.1',
+      downloadUrl:
+        'https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.1/Rafz-Studio-Setup-1.0.1-x64.exe',
+      fileSizeBytes: 0,
+      sha256: '',
+      releaseNotes: 'Auto-update integrado com 1 clique e interface limpa.',
     },
   },
   apps: [

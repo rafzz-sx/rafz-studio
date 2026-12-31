@@ -66,7 +66,11 @@ export default function App() {
           secondaryColor={app.accentSecondary}
         />
 
-        <TitleBar isOffline={launcher.isOffline} />
+        <TitleBar
+          isOffline={launcher.isOffline}
+          selfUpdateStatus={launcher.selfUpdateStatus}
+          onInstallSelfUpdate={() => void launcher.installSelfUpdate()}
+        />
 
         <div className="relative z-10 flex min-h-0 flex-1 overflow-hidden">
           <Sidebar
@@ -135,6 +139,7 @@ export default function App() {
           selfUpdateStatus={launcher.selfUpdateStatus}
           onSaveSettings={(partial) => void launcher.updateSettings(partial)}
           onCheckSelfUpdate={() => void launcher.checkSelfUpdate()}
+          onInstallSelfUpdate={() => void launcher.installSelfUpdate()}
         />
 
         {/* Toast stack */}

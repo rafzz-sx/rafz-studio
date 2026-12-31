@@ -28,6 +28,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
+  runAfterFinish: true
   shortcutName: Rafz Studio
 portable:
   artifactName: "Rafz-Studio-Portable-${version}-x64.${ext}"

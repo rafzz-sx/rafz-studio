@@ -1,0 +1,211 @@
+#!/usr/bin/env node
+/**
+ * Rafz Studio — Publicador de Auto-Update do Próprio Launcher (Windows + Android)
+ *
+ * Uso (a partir da raiz C:\Projetos\rafz-studio):
+ *   node scripts/publish-launcher.mjs --version 1.0.2 --notes "Melhorias visuais e correções"
+ *
+ * O script automaticamente:
+ * 1. Atualiza a versão em apps/desktop/package.json e apps/mobile/android/app/build.gradle (versionCode + versionName).
+ * 2. Compila o Setup Windows (.exe) e o APK Android assinado (assembleRelease).
+ * 3. Calcula SHA-256 e fileSizeBytes exatos de ambos.
+ * 4. Cria/atualiza a GitHub Release `launcher-v<versao>` em rafzz-sx/rafz-studio com os binários.
+ * 5. Atualiza selfUpdate.desktop e selfUpdate.mobile em catalog/catalog.json e faz git push.
+ *    -> Todos os PCs e celulares já instalados detectam e atualizam com 1 clique sem reinstalar manualmente!
+ */
+
+import { execFileSync, execSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const CATALOG_PATH = path.join(ROOT, 'catalog', 'catalog.json');
+const DESKTOP_PKG_PATH = path.join(ROOT, 'apps', 'desktop', 'package.json');
+const ANDROID_GRADLE_PATH = path.join(ROOT, 'apps', 'mobile', 'android', 'app', 'build.gradle');
+const REPO = 'rafzz-sx/rafz-studio';
+
+function parseArgs(argv) {
+  const args = {};
+  for (let i = 0; i < argv.length; i++) {
+    const token = argv[i];
+    if (!token.startsWith('--')) continue;
+    const key = token.slice(2);
+    const next = argv[i + 1];
+    if (!next || next.startsWith('--')) {
+      args[key] = true;
+    } else {
+      args[key] = next;
+      i++;
+    }
+  }
+  return args;
+}
+
+function sha256File(filePath) {
+  const hash = crypto.createHash('sha256');
+  const fd = fs.openSync(filePath, 'r');
+  const buf = Buffer.allocUnsafe(1024 * 1024);
+  try {
+    let bytesRead;
+    while ((bytesRead = fs.readSync(fd, buf, 0, buf.length, null)) > 0) {
+      hash.update(bytesRead === buf.length ? buf : buf.subarray(0, bytesRead));
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+  return hash.digest('hex');
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const version = args.version;
+  const notes = args.notes || `Atualização v${version} do Rafz Studio.`;
+
+  if (!version || !/^\d+\.\d+\.\d+$/.test(version)) {
+    console.error('Uso obrigatório: node scripts/publish-launcher.mjs --version X.Y.Z [--notes "..."]');
+    process.exit(1);
+  }
+
+  const [major, minor, patch] = version.split('.').map(Number);
+  const versionCode = major * 10000 + minor * 100 + patch;
+
+  // 1. Bump Desktop package.json
+  const desktopPkg = JSON.parse(fs.readFileSync(DESKTOP_PKG_PATH, 'utf8'));
+  desktopPkg.version = version;
+  fs.writeFileSync(DESKTOP_PKG_PATH, `${JSON.stringify(desktopPkg, null, 2)}\n`, 'utf8');
+
+  // 2. Bump Android build.gradle
+  let gradle = fs.readFileSync(ANDROID_GRADLE_PATH, 'utf8');
+  gradle = gradle
+    .replace(/versionCode\s+\d+/, `versionCode ${versionCode}`)
+    .replace(/versionName\s+"[^"]+"/, `versionName "${version}"`);
+  fs.writeFileSync(ANDROID_GRADLE_PATH, gradle, 'utf8');
+
+  // 3. Build Desktop Setup .exe and Mobile Signed Release .apk
+  console.log(`\n[1/4] Compilando Rafz Studio Desktop v${version}...`);
+  execSync('npm run dist:desktop', { cwd: ROOT, stdio: 'inherit' });
+
+  console.log(`\n[2/4] Compilando Rafz Studio Mobile v${version} (code ${versionCode})...`);
+  execSync('npm run sync:mobile', { cwd: ROOT, stdio: 'inherit' });
+  const androidDir = path.join(ROOT, 'apps', 'mobile', 'android');
+  const env = {
+    ...process.env,
+    ANDROID_HOME: process.env.ANDROID_HOME || path.join(process.env.LOCALAPPDATA || '', 'Android', 'Sdk'),
+  };
+  execFileSync(path.join(androidDir, 'gradlew.bat'), ['assembleRelease'], {
+    cwd: androidDir,
+    env,
+    stdio: 'inherit',
+  });
+
+  const setupExe = path.join(ROOT, 'apps', 'desktop', 'release', `Rafz-Studio-Setup-${version}-x64.exe`);
+  const builtApk = path.join(
+    androidDir,
+    'app',
+    'build',
+    'outputs',
+    'apk',
+    'release',
+    'app-release.apk',
+  );
+  const namedApk = path.join(
+    androidDir,
+    'app',
+    'build',
+    'outputs',
+    'apk',
+    'release',
+    `rafz-studio-mobile-${version}.apk`,
+  );
+  fs.copyFileSync(builtApk, namedApk);
+
+  const exeStat = fs.statSync(setupExe);
+  const exeSha = sha256File(setupExe);
+  const apkStat = fs.statSync(namedApk);
+  const apkSha = sha256File(namedApk);
+
+  const tag = `launcher-v${version}`;
+  const exeUrl = `https://github.com/${REPO}/releases/download/${tag}/${path.basename(setupExe)}`;
+  const apkUrl = `https://github.com/${REPO}/releases/download/${tag}/${path.basename(namedApk)}`;
+
+  // 4. Upload to GitHub Release
+  console.log(`\n[3/4] Publicando Release ${tag} no GitHub...`);
+  try {
+    execFileSync('gh', ['release', 'view', tag, '--repo', REPO], { stdio: 'ignore' });
+    execFileSync('gh', ['release', 'upload', tag, setupExe, namedApk, '--clobber', '--repo', REPO], {
+      stdio: 'inherit',
+    });
+  } catch {
+    execFileSync(
+      'gh',
+      [
+        'release',
+        'create',
+        tag,
+        setupExe,
+        namedApk,
+        '--repo',
+        REPO,
+        '--title',
+        `Rafz Studio Launcher v${version}`,
+        '--notes',
+        notes,
+      ],
+      { stdio: 'inherit' },
+    );
+  }
+
+  // 5. Update catalog/catalog.json selfUpdate section & push
+  console.log('\n[4/4] Atualizando catalog/catalog.json e enviando para main...');
+  const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
+  catalog.updatedAt = new Date().toISOString();
+  catalog.selfUpdate = catalog.selfUpdate || {};
+  catalog.selfUpdate.desktop = {
+    latestVersion: version,
+    downloadUrl: exeUrl,
+    fileSizeBytes: exeStat.size,
+    sha256: exeSha,
+    releaseNotes: notes,
+  };
+  catalog.selfUpdate.mobile = {
+    ...(catalog.selfUpdate.mobile || {
+      appId: 'rafz-studio-mobile',
+      name: 'Rafz Studio Mobile',
+      packageId: 'com.rafz.studio',
+      minSdk: 24,
+      releases: [],
+    }),
+    latestVersion: version,
+    versionCode,
+    downloadUrl: apkUrl,
+    fileSizeBytes: apkStat.size,
+    sha256: apkSha,
+    releases: [
+      {
+        version,
+        versionCode,
+        releaseDate: new Date().toISOString().slice(0, 10),
+        title: `Rafz Studio Mobile v${version}`,
+        highlights: notes.split('|').map((s) => s.trim()).filter(Boolean),
+      },
+      ...((catalog.selfUpdate.mobile?.releases || []).filter((r) => r.version !== version)),
+    ],
+  };
+
+  fs.writeFileSync(CATALOG_PATH, `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
+
+  execFileSync('git', ['-C', ROOT, 'add', 'catalog/catalog.json', 'apps/desktop/package.json', 'apps/mobile/android/app/build.gradle'], {
+    stdio: 'inherit',
+  });
+  execFileSync('git', ['-C', ROOT, 'commit', '-m', `release(launcher): v${version}`], {
+    stdio: 'inherit',
+  });
+  execFileSync('git', ['-C', ROOT, 'push', 'origin', 'main'], { stdio: 'inherit' });
+
+  console.log(`\nRafz Studio v${version} publicado! Todos os launchers já detectarão a atualização automaticamente.`);
+}
+
+main();

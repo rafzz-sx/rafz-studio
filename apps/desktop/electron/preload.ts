@@ -35,6 +35,7 @@ const api: RafzDesktopAPI = {
     }
   },
 
+  getLauncherVersion: () => ipcRenderer.invoke('updater:version'),
   checkSelfUpdate: () => ipcRenderer.invoke('updater:check'),
   installSelfUpdate: () => ipcRenderer.invoke('updater:install'),
 
