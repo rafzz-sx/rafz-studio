@@ -85,8 +85,12 @@ function main() {
   fs.writeFileSync(ANDROID_GRADLE_PATH, gradle, 'utf8');
 
   // 3. Build Desktop Setup .exe and Mobile Signed Release .apk
-  console.log(`\n[1/4] Compilando Rafz Studio Desktop v${version}...`);
-  execSync('npm run dist:desktop', { cwd: ROOT, stdio: 'inherit' });
+  if (!args['skip-desktop']) {
+    console.log(`\n[1/4] Compilando Rafz Studio Desktop v${version}...`);
+    execSync('npm run dist:desktop', { cwd: ROOT, stdio: 'inherit' });
+  } else {
+    console.log(`\n[1/4] Usando Rafz Studio Desktop v${version} já compilado.`);
+  }
 
   console.log(`\n[2/4] Compilando Rafz Studio Mobile v${version} (code ${versionCode})...`);
   execSync('npm run sync:mobile', { cwd: ROOT, stdio: 'inherit' });
@@ -95,7 +99,7 @@ function main() {
     ...process.env,
     ANDROID_HOME: process.env.ANDROID_HOME || path.join(process.env.LOCALAPPDATA || '', 'Android', 'Sdk'),
   };
-  execFileSync(path.join(androidDir, 'gradlew.bat'), ['assembleRelease'], {
+  execFileSync('cmd.exe', ['/c', 'gradlew.bat', 'assembleRelease'], {
     cwd: androidDir,
     env,
     stdio: 'inherit',
@@ -197,7 +201,7 @@ function main() {
 
   fs.writeFileSync(CATALOG_PATH, `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
 
-  execFileSync('git', ['-C', ROOT, 'add', 'catalog/catalog.json', 'apps/desktop/package.json', 'apps/mobile/android/app/build.gradle'], {
+  execFileSync('git', ['-C', ROOT, 'add', 'catalog/catalog.json', 'apps/desktop/package.json', 'apps/mobile/android/app/build.gradle', 'scripts/publish-launcher.mjs'], {
     stdio: 'inherit',
   });
   execFileSync('git', ['-C', ROOT, 'commit', '-m', `release(launcher): v${version}`], {
