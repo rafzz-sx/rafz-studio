@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T23:35:05.909Z",
+  "updatedAt": "2026-12-31T23:35:30.741Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -278,11 +278,24 @@
           "latestVersion": "2.0.0",
           "versionCode": 1,
           "packageId": "com.rafz.brasilvpnguardian",
-          "downloadUrl": "",
-          "fileSizeBytes": 0,
-          "sha256": "",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/brasil-vpn-guardian-v2.0.0/brasil-vpn-guardian-2.0.0.apk",
+          "fileSizeBytes": 22514679,
+          "sha256": "4cd63f50bdf74f84effde27c47da6eee58eb2532572d31f080091a0ed843f12c",
           "minSdk": 24,
-          "releases": []
+          "releases": [
+            {
+              "version": "2.0.0",
+              "releaseDate": "2026-12-31",
+              "title": "Brasil VPN Guardian v2.0 Mobile — App Nativo Android",
+              "highlights": [
+                "Aplicativo Android nativo em Kotlin + Jetpack Compose com OpenVPN 3 embutido (Android VpnService, sem app externo)",
+                "Núcleo orbital animado (OrbitalShieldCore) com feedback háptico, gráfico Bezier de tráfego e cofre de IP",
+                "Diretório de servidores VPNGate com busca, filtros (Brasil SP sem RJ, TCP, Favoritos) e exportação .ovpn",
+                "Auto-failover inteligente (até 3 tentativas), proteção DNS Cloudflare e atalho para Kill Switch Always-On do Android"
+              ],
+              "versionCode": 1
+            }
+          ]
         }
       }
     }
