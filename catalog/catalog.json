@@ -1,19 +1,29 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T22:34:54.486Z",
+  "updatedAt": "2026-12-31T23:00:54.267Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
       "appId": "rafz-studio-mobile",
       "name": "Rafz Studio Mobile",
       "packageId": "com.rafz.studio",
-      "latestVersion": "1.0.2",
-      "versionCode": 10002,
+      "latestVersion": "1.0.3",
+      "versionCode": 10003,
       "minSdk": 24,
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.2/rafz-studio-mobile-1.0.2.apk",
-      "fileSizeBytes": 10542090,
-      "sha256": "4e665a598d6e4453ff651cd4f8b6e6e0d183d9a44ca6b6d2191dc5004529b089",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.3/rafz-studio-mobile-1.0.3.apk",
+      "fileSizeBytes": 10542302,
+      "sha256": "2366e3a2800dd3fffbfb359ab65ddacd62247c3e35e98ca149bc2bcf6295a3a9",
       "releases": [
+        {
+          "version": "1.0.3",
+          "versionCode": 10003,
+          "releaseDate": "2026-12-31",
+          "title": "Rafz Studio Mobile v1.0.3",
+          "highlights": [
+            "Sincronização automática do catálogo a cada 60s, ao focar o app e ao reconectar à internet",
+            "Atualizações de jogos e do launcher agora aparecem sozinhas sem clicar em atualizar"
+          ]
+        },
         {
           "version": "1.0.2",
           "versionCode": 10002,
@@ -48,11 +58,11 @@
       ]
     },
     "desktop": {
-      "latestVersion": "1.0.2",
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.2/Rafz-Studio-Setup-1.0.2-x64.exe",
-      "fileSizeBytes": 85611089,
-      "sha256": "219b3c0cd5f5516be1bc6b5264fc54bb41b2cce997c8e49e9d960660d0c11041",
-      "releaseNotes": "Nova capa oficial 3D e ícones atualizados no Windows e Android|Splash screen escura oficial no aplicativo mobile"
+      "latestVersion": "1.0.3",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.3/Rafz-Studio-Setup-1.0.3-x64.exe",
+      "fileSizeBytes": 85611151,
+      "sha256": "c6adf9c785c11f18be94f9a6ecdba1c3428917e69d0042a7c63dcbc87c4b6266",
+      "releaseNotes": "Sincronização automática do catálogo a cada 60s, ao focar o app e ao reconectar à internet|Atualizações de jogos e do launcher agora aparecem sozinhas sem clicar em atualizar"
     }
   },
   "apps": [
