@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T20:57:36.831Z",
+  "updatedAt": "2027-01-01T22:01:36.083Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -303,14 +303,25 @@
       "featured": true,
       "platforms": {
         "windows": {
-          "latestVersion": "2.0.0",
+          "latestVersion": "2.1.0",
           "executableRelativePath": "BrasilVPNGuardian.exe",
-          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/brasil-vpn-guardian-v2.0.0/brasil-vpn-guardian-2.0.0-win.zip",
-          "fileSizeBytes": 60471521,
-          "sha256": "57085afdf96f0d920e43b42c4377c980ae20fb6d217c3cdadbef286b70cadab1",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/brasil-vpn-guardian-v2.1.0/brasil-vpn-guardian-2.1.0-win.zip",
+          "fileSizeBytes": 60443017,
+          "sha256": "111ea24d05f0b7892d4e8393f96974fa25fd71bde87a8da3de655683c62141e2",
           "preservePaths": [],
           "minOsVersion": "Windows 10 64-bit",
           "releases": [
+            {
+              "version": "2.1.0",
+              "releaseDate": "2027-01-01",
+              "title": "Correção definitiva do túnel (OpenVPN 2.6 + Wintun) e Redesign v2.1",
+              "highlights": [
+                "Corrigido travamento em Conectando: migrado do OpenVPN 2.7 (que removeu Wintun) para OpenVPN 2.6.14 com provisionamento automático do adaptador Wintun via wintun.dll + tapctl.exe",
+                "Verificação real de IP público, país e cidade após o túnel subir e restauração imediata ao desconectar",
+                "Kill Switch corrigido com escopo por IP físico (localip) para nunca bloquear o tráfego interno da VPN",
+                "Redesign comercial v2.1 com bandeiras vetoriais SVG, banners reais de erro, remoção de opções soltas e botão Reabrir como Administrador"
+              ]
+            },
             {
               "version": "2.0.0",
               "releaseDate": "2026-12-31",
