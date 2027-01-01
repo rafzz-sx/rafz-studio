@@ -1,19 +1,29 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T20:46:38.418Z",
+  "updatedAt": "2027-01-01T20:57:36.831Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
       "appId": "rafz-studio-mobile",
       "name": "Rafz Studio Mobile",
       "packageId": "com.rafz.studio",
-      "latestVersion": "1.0.6",
-      "versionCode": 10006,
+      "latestVersion": "1.0.7",
+      "versionCode": 10007,
       "minSdk": 24,
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.6/rafz-studio-mobile-1.0.6.apk",
-      "fileSizeBytes": 10543242,
-      "sha256": "0933d360e089b1e5c8149ba5c52a30ca83cbbb4fb0447adec9b394fd9e5cbd02",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.7/rafz-studio-mobile-1.0.7.apk",
+      "fileSizeBytes": 10543544,
+      "sha256": "64c8681b8f48d00c17ee33ff4d70bbd465492416b5da6dd52a23beb77ea4ca8d",
       "releases": [
+        {
+          "version": "1.0.7",
+          "versionCode": 10007,
+          "releaseDate": "2027-01-01",
+          "title": "Rafz Studio Mobile v1.0.7",
+          "highlights": [
+            "Corrigido auto-update no Windows via wscript.exe (sem conflito de flags): agora instala e reabre o launcher automaticamente",
+            "Descrição das novidades de atualização do launcher exibida diretamente nos cards do Mobile e em lista no PC"
+          ]
+        },
         {
           "version": "1.0.6",
           "versionCode": 10006,
@@ -88,11 +98,11 @@
       ]
     },
     "desktop": {
-      "latestVersion": "1.0.6",
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.6/Rafz-Studio-Setup-1.0.6-x64.exe",
-      "fileSizeBytes": 85614789,
-      "sha256": "24d7dffea705235695efb54b98c5e1939c9cec61e6c4d0d53b7ca64f9d14f203",
-      "releaseNotes": "Reabertura automática do Rafz Studio no Windows reforçada com validação de janela visível e limpeza do _staging|Limpeza automática de versões antigas na pasta local release/ e no GitHub Releases"
+      "latestVersion": "1.0.7",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.7/Rafz-Studio-Setup-1.0.7-x64.exe",
+      "fileSizeBytes": 85614860,
+      "sha256": "f9f506241d65d14aabc86ca75df873e74a9999b20cf00c7bafabbd82ab201c20",
+      "releaseNotes": "Corrigido auto-update no Windows via wscript.exe (sem conflito de flags): agora instala e reabre o launcher automaticamente|Descrição das novidades de atualização do launcher exibida diretamente nos cards do Mobile e em lista no PC"
     }
   },
   "apps": [
