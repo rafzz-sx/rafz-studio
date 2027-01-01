@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T22:01:36.083Z",
+  "updatedAt": "2027-01-01T22:01:49.247Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -336,14 +336,26 @@
           ]
         },
         "android": {
-          "latestVersion": "2.0.1",
+          "latestVersion": "2.1.0",
           "versionCode": 2,
           "packageId": "com.rafz.brasilvpnguardian",
-          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/brasil-vpn-guardian-v2.0.1/brasil-vpn-guardian-2.0.1.apk",
-          "fileSizeBytes": 23027971,
-          "sha256": "4bdb81d9a0a325fca04dd499d5d071c66ae8ed75d4855136c1ca8d4a05fb59ad",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/brasil-vpn-guardian-v2.1.0/brasil-vpn-guardian-2.1.0.apk",
+          "fileSizeBytes": 23039659,
+          "sha256": "582cfea13133841d34195655f06b00b7d171d70088116ed56758eedb174ede73",
           "minSdk": 24,
           "releases": [
+            {
+              "version": "2.1.0",
+              "releaseDate": "2027-01-01",
+              "title": "Motor OpenVPN 3 nativo corrigido (GuardianVpnService) e Redesign v2.1",
+              "highlights": [
+                "Corrigido travamento em Conectando: substituído wrapper quebrado por GuardianVpnService single-process direto sobre libovpn3.so com VpnService.protect() e algoritmos legados VPNGate",
+                "Verificação real de IP público após o túnel subir, estatísticas reais de bytes do túnel (transport_stats) e notificação com botão Desconectar",
+                "Bandeiras reais nos países, banner de causa real em falhas e remoção de opções soltas",
+                "APK oficial assinado com mesma keystore (versionCode 2) para atualização direta pelo Rafz Studio Mobile"
+              ],
+              "versionCode": 2
+            },
             {
               "version": "2.0.1",
               "releaseDate": "2027-01-01",
