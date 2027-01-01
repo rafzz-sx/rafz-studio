@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T22:01:49.247Z",
+  "updatedAt": "2027-01-01T22:18:27.073Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -225,17 +225,28 @@
       ],
       "platforms": {
         "windows": {
-          "latestVersion": "1.0.0",
+          "latestVersion": "1.1.0",
           "executableRelativePath": "ChessAssist.exe",
-          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/v1.0.0/chess-assist-1.0.0-win.zip",
-          "fileSizeBytes": 89055927,
-          "sha256": "aa900d01093beb2bef65bd52585f87f4493f4368e07d7b918e6545c635eb408a",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/chess-assist-v1.1.0/chess-assist-1.1.0-win.zip",
+          "fileSizeBytes": 89033636,
+          "sha256": "b236724bb050faa5473dde4f6d99f152a9c47a349fb6f20c5edf3ec610ec3dad",
           "preservePaths": [
             "data",
             "config.json"
           ],
           "minOsVersion": "Windows 10 64-bit",
           "releases": [
+            {
+              "version": "1.1.0",
+              "releaseDate": "2027-01-01",
+              "title": "Arraste confinado, Z-Index do rastro e Bots recalibrados (v1.1.0)",
+              "highlights": [
+                "Arraste de pecas (mouse e touch) confinado estritamente aos limites do tabuleiro com retorno suave em lances invalidos",
+                "Hierarquia Z-Index corrigida: rastro luminoso, destaques e indicadores sempre atras das pecas (peca arrastada no topo absoluto)",
+                "Bots recalibrados por faixa real de rating (400-3200) com depth/nodes/MultiPV e correcao do conflito Skill Level x UCI_Elo",
+                "Paridade total entre Windows (.exe) e Android (.apk versionCode 3)"
+              ]
+            },
             {
               "version": "1.0.0",
               "releaseDate": "2026-12-31",
