@@ -225,7 +225,58 @@ function main() {
       ['-C', ROOT, 'commit', '-m', `release(${appId}): v${version} (${platform})`],
       { stdio: 'inherit' },
     );
-    execFileSync('git', ['-C', ROOT, 'push', 'origin', 'main'], { stdio: 'inherit' });
+    execFileSync(
+      'git',
+      [
+        '-C',
+        ROOT,
+        '-c',
+        'credential.helper=',
+        '-c',
+        'credential.helper=!gh auth git-credential',
+        '-c',
+        'http.postBuffer=524288000',
+        'push',
+        'origin',
+        'main',
+      ],
+      { stdio: 'inherit' },
+    );
+
+    // Limpa releases antigos <appId>-v* que não são mais referenciados em nenhuma URL do catalog.json
+    try {
+      const catalogText = fs.readFileSync(CATALOG_PATH, 'utf8');
+      const raw = execFileSync(
+        'gh',
+        ['release', 'list', '--repo', REPO, '--limit', '50', '--json', 'tagName'],
+        { encoding: 'utf8' },
+      );
+      const releases = JSON.parse(raw);
+      for (const rel of releases) {
+        const oldTag = rel.tagName;
+        if (
+          typeof oldTag === 'string' &&
+          oldTag.startsWith(`${appId}-v`) &&
+          oldTag !== tag &&
+          !catalogText.includes(`/releases/download/${oldTag}/`)
+        ) {
+          console.log(`Removendo release antigo não utilizado: ${oldTag}`);
+          execFileSync(
+            'gh',
+            ['release', 'delete', oldTag, '--repo', REPO, '--yes', '--cleanup-tag'],
+            { stdio: 'inherit' },
+          );
+        }
+      }
+    } catch (err) {
+      console.warn('Aviso ao limpar releases antigos:', err instanceof Error ? err.message : err);
+    }
+
+    // Remove staging local após upload
+    try {
+      fs.rmSync(assetPath, { force: true });
+    } catch {}
+
     console.log('Publicação concluída! O Rafz Studio já exibe a atualização automaticamente.');
   }
 }

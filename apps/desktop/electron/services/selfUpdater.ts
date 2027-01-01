@@ -113,9 +113,12 @@ export class SelfUpdaterService {
     const installerPath = path.join(stagingDir, `rafz-studio-setup-${release.latestVersion}.exe`);
 
     try {
-      // Remove any stale partial installer from an earlier attempt
-      if (fs.existsSync(partPath)) fs.rmSync(partPath, { force: true });
-      if (fs.existsSync(installerPath)) fs.rmSync(installerPath, { force: true });
+      // Clean stale setup installers from earlier updates so _staging never bloats
+      for (const entry of fs.readdirSync(stagingDir)) {
+        if (/^rafz-studio-setup-.*\.exe(\.part)?$/i.test(entry)) {
+          fs.rmSync(path.join(stagingDir, entry), { force: true });
+        }
+      }
 
       this.push({
         state: 'downloading',
@@ -185,31 +188,58 @@ export class SelfUpdaterService {
       });
 
       // NSIS ignores runAfterFinish when executed with /S on non-oneClick installers.
-      // Spawn a hidden detached PowerShell helper that waits for this process to exit,
-      // runs the silent NSIS update to completion, and then relaunches Rafz Studio.
+      // Spawn a hidden detached PowerShell helper that waits for all Rafz Studio processes
+      // to exit, runs the silent NSIS update to completion, verifies the updated executable,
+      // relaunches Rafz Studio in the foreground, and cleans up temporary files.
       const helperScriptPath = path.join(stagingDir, 'apply-self-update.ps1');
+      const logPath = path.join(stagingDir, 'last-self-update.log');
       const helperScript = [
         'param(',
         '  [int]$ParentPid,',
         '  [string]$InstallerPath,',
-        '  [string]$AppExePath',
+        '  [string]$AppExePath,',
+        '  [string]$LogPath',
         ')',
         '$ErrorActionPreference = "SilentlyContinue"',
-        '$deadline = (Get-Date).AddSeconds(15)',
+        'function Log([string]$msg) {',
+        '  $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")',
+        '  Add-Content -LiteralPath $LogPath -Value "[$ts] $msg"',
+        '}',
+        'Set-Content -LiteralPath $LogPath -Value ""',
+        'Log "Starting self-update helper. ParentPid=$ParentPid Installer=$InstallerPath Target=$AppExePath"',
+        '$deadline = (Get-Date).AddSeconds(20)',
         'while ((Get-Date) -lt $deadline) {',
-        '  if (-not (Get-Process -Id $ParentPid -ErrorAction SilentlyContinue)) { break }',
+        '  $pMain = Get-Process -Id $ParentPid -ErrorAction SilentlyContinue',
+        '  $pAll = Get-Process -Name "Rafz Studio" -ErrorAction SilentlyContinue',
+        '  if (-not $pMain -and -not $pAll) { break }',
         '  Start-Sleep -Milliseconds 250',
         '}',
-        'Start-Sleep -Milliseconds 500',
-        'Start-Process -FilePath $InstallerPath -ArgumentList "/S" -Wait -PassThru | Out-Null',
-        'Start-Sleep -Milliseconds 700',
+        'Start-Sleep -Milliseconds 600',
+        'Log "Running silent NSIS installer..."',
+        '$proc = Start-Process -FilePath $InstallerPath -ArgumentList "/S" -Wait -PassThru',
+        'Log "Installer exited with code $($proc.ExitCode)"',
         '$targetExe = $AppExePath',
-        'if (-not (Test-Path -LiteralPath $targetExe)) {',
+        '$waitExe = (Get-Date).AddSeconds(12)',
+        'while ((Get-Date) -lt $waitExe) {',
+        '  if (Test-Path -LiteralPath $targetExe) { break }',
         '  $fallback = Join-Path $env:LOCALAPPDATA "Programs\\Rafz Studio\\Rafz Studio.exe"',
-        '  if (Test-Path -LiteralPath $fallback) { $targetExe = $fallback }',
+        '  if (Test-Path -LiteralPath $fallback) { $targetExe = $fallback; break }',
+        '  Start-Sleep -Milliseconds 300',
         '}',
+        'Start-Sleep -Milliseconds 500',
         'if (Test-Path -LiteralPath $targetExe) {',
-        '  Start-Process -FilePath $targetExe',
+        '  $workDir = Split-Path -Parent $targetExe',
+        '  Log "Relaunching $targetExe..."',
+        '  Start-Process -FilePath $targetExe -WorkingDirectory $workDir -WindowStyle Normal',
+        '  Start-Sleep -Milliseconds 2500',
+        '  $visible = Get-Process -Name "Rafz Studio" -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }',
+        '  if (-not $visible) {',
+        '    Log "Visible window not detected; launching via explorer.exe..."',
+        '    Start-Process -FilePath "explorer.exe" -ArgumentList ("`"" + $targetExe + "`"")',
+        '  }',
+        '  Log "Relaunch triggered successfully."',
+        '} else {',
+        '  Log "ERROR: Target executable not found after update."',
         '}',
         'Remove-Item -LiteralPath $InstallerPath -Force -ErrorAction SilentlyContinue',
         'Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue',
@@ -235,6 +265,8 @@ export class SelfUpdaterService {
           installerPath,
           '-AppExePath',
           process.execPath,
+          '-LogPath',
+          logPath,
         ],
         {
           detached: true,

@@ -97,6 +97,16 @@ function main() {
       { cwd: ROOT, stdio: 'inherit' },
     );
     fs.mkdirSync(releaseDir, { recursive: true });
+    // Limpa instaladores antigos para não poluir apps/desktop/release/
+    for (const existing of fs.readdirSync(releaseDir)) {
+      if (
+        /^Rafz-Studio-(Setup|Portable)-.*\.exe(\.blockmap)?$/i.test(existing) ||
+        existing === 'latest.yml' ||
+        existing === 'builder-debug.yml'
+      ) {
+        fs.rmSync(path.join(releaseDir, existing), { force: true });
+      }
+    }
     for (const fileName of [
       `Rafz-Studio-Setup-${version}-x64.exe`,
       `Rafz-Studio-Portable-${version}-x64.exe`,
@@ -106,10 +116,16 @@ function main() {
         fs.copyFileSync(src, path.join(releaseDir, fileName));
       }
     }
-    try {
-      fs.rmSync(buildOutDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
-    } catch {
-      // Windows Defender pode segurar brevemente o app.asar; pasta temporária é ignorada pelo git.
+    // Remove pastas temporárias release-v* antigas e atual
+    const desktopRoot = path.join(ROOT, 'apps', 'desktop');
+    for (const entry of fs.readdirSync(desktopRoot)) {
+      if (/^release-v\d+\.\d+\.\d+$/i.test(entry)) {
+        try {
+          fs.rmSync(path.join(desktopRoot, entry), { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+        } catch {
+          // Windows Defender pode segurar brevemente o app.asar; será removido na próxima execução.
+        }
+      }
     }
   } else {
     console.log(`\n[1/4] Usando Rafz Studio Desktop v${version} já compilado.`);
@@ -129,24 +145,22 @@ function main() {
   });
 
   const setupExe = path.join(ROOT, 'apps', 'desktop', 'release', `Rafz-Studio-Setup-${version}-x64.exe`);
-  const builtApk = path.join(
+  const apkOutDir = path.join(
     androidDir,
     'app',
     'build',
     'outputs',
     'apk',
     'release',
-    'app-release.apk',
   );
-  const namedApk = path.join(
-    androidDir,
-    'app',
-    'build',
-    'outputs',
-    'apk',
-    'release',
-    `rafz-studio-mobile-${version}.apk`,
-  );
+  const builtApk = path.join(apkOutDir, 'app-release.apk');
+  const namedApk = path.join(apkOutDir, `rafz-studio-mobile-${version}.apk`);
+  // Limpa APKs antigos do launcher antes de copiar o novo
+  for (const existing of fs.readdirSync(apkOutDir)) {
+    if (/^rafz-studio-mobile-.*\.apk$/i.test(existing)) {
+      fs.rmSync(path.join(apkOutDir, existing), { force: true });
+    }
+  }
   fs.copyFileSync(builtApk, namedApk);
 
   const exeStat = fs.statSync(setupExe);
@@ -247,6 +261,28 @@ function main() {
     ],
     { stdio: 'inherit' },
   );
+
+  // Limpa releases antigos launcher-v* no GitHub para manter a aba Releases sempre limpa
+  try {
+    const raw = execFileSync(
+      'gh',
+      ['release', 'list', '--repo', REPO, '--limit', '50', '--json', 'tagName'],
+      { encoding: 'utf8' },
+    );
+    const releases = JSON.parse(raw);
+    for (const rel of releases) {
+      if (typeof rel.tagName === 'string' && /^launcher-v\d+\.\d+\.\d+$/.test(rel.tagName) && rel.tagName !== tag) {
+        console.log(`Removendo release antigo do launcher no GitHub: ${rel.tagName}`);
+        execFileSync(
+          'gh',
+          ['release', 'delete', rel.tagName, '--repo', REPO, '--yes', '--cleanup-tag'],
+          { stdio: 'inherit' },
+        );
+      }
+    }
+  } catch (err) {
+    console.warn('Aviso ao limpar releases antigos no GitHub:', err instanceof Error ? err.message : err);
+  }
 
   console.log(`\nRafz Studio v${version} publicado! Todos os launchers já detectarão a atualização automaticamente.`);
 }
