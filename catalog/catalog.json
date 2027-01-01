@@ -1,19 +1,29 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T20:44:05.800Z",
+  "updatedAt": "2027-01-01T20:46:38.418Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
       "appId": "rafz-studio-mobile",
       "name": "Rafz Studio Mobile",
       "packageId": "com.rafz.studio",
-      "latestVersion": "1.0.5",
-      "versionCode": 10005,
+      "latestVersion": "1.0.6",
+      "versionCode": 10006,
       "minSdk": 24,
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.5/rafz-studio-mobile-1.0.5.apk",
-      "fileSizeBytes": 10543225,
-      "sha256": "68c4732f2d03dfe858fb804fe5271e8940ee83195f1febd334f962ec62e90941",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.6/rafz-studio-mobile-1.0.6.apk",
+      "fileSizeBytes": 10543242,
+      "sha256": "0933d360e089b1e5c8149ba5c52a30ca83cbbb4fb0447adec9b394fd9e5cbd02",
       "releases": [
+        {
+          "version": "1.0.6",
+          "versionCode": 10006,
+          "releaseDate": "2027-01-01",
+          "title": "Rafz Studio Mobile v1.0.6",
+          "highlights": [
+            "Reabertura automática do Rafz Studio no Windows reforçada com validação de janela visível e limpeza do _staging",
+            "Limpeza automática de versões antigas na pasta local release/ e no GitHub Releases"
+          ]
+        },
         {
           "version": "1.0.5",
           "versionCode": 10005,
@@ -78,11 +88,11 @@
       ]
     },
     "desktop": {
-      "latestVersion": "1.0.5",
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.5/Rafz-Studio-Setup-1.0.5-x64.exe",
-      "fileSizeBytes": 85614426,
-      "sha256": "cae1277d4fc4f2028d40b94a91f9486fca25bcd7aab512e2c770dbe77caefec1",
-      "releaseNotes": "Windows agora reabre o Rafz Studio automaticamente após concluir o auto-update silencioso|Card de auto-update em destaque na tela inicial do Android e reabertura automática via MY_PACKAGE_REPLACED"
+      "latestVersion": "1.0.6",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.6/Rafz-Studio-Setup-1.0.6-x64.exe",
+      "fileSizeBytes": 85614789,
+      "sha256": "24d7dffea705235695efb54b98c5e1939c9cec61e6c4d0d53b7ca64f9d14f203",
+      "releaseNotes": "Reabertura automática do Rafz Studio no Windows reforçada com validação de janela visível e limpeza do _staging|Limpeza automática de versões antigas na pasta local release/ e no GitHub Releases"
     }
   },
   "apps": [
