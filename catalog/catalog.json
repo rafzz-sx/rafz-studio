@@ -1,19 +1,29 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T00:13:50.000Z",
+  "updatedAt": "2027-01-01T00:57:55.271Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
       "appId": "rafz-studio-mobile",
       "name": "Rafz Studio Mobile",
       "packageId": "com.rafz.studio",
-      "latestVersion": "1.0.3",
-      "versionCode": 10003,
+      "latestVersion": "1.0.4",
+      "versionCode": 10004,
       "minSdk": 24,
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.3/rafz-studio-mobile-1.0.3.apk",
-      "fileSizeBytes": 10542302,
-      "sha256": "2366e3a2800dd3fffbfb359ab65ddacd62247c3e35e98ca149bc2bcf6295a3a9",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.4/rafz-studio-mobile-1.0.4.apk",
+      "fileSizeBytes": 10543269,
+      "sha256": "1b8d9bbfbf4bb075507d13e682cc232fa7800975ac95c81427841cb7589b631d",
       "releases": [
+        {
+          "version": "1.0.4",
+          "versionCode": 10004,
+          "releaseDate": "2027-01-01",
+          "title": "Rafz Studio Mobile v1.0.4",
+          "highlights": [
+            "Corrigido bloqueio CORS no Android que impedia o catálogo remoto de carregar novas capas e o Brasil VPN Guardian",
+            "Adicionada permissão de visibilidade do pacote com.rafz.brasilvpnguardian no Android 11+"
+          ]
+        },
         {
           "version": "1.0.3",
           "versionCode": 10003,
@@ -58,11 +68,11 @@
       ]
     },
     "desktop": {
-      "latestVersion": "1.0.3",
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.3/Rafz-Studio-Setup-1.0.3-x64.exe",
-      "fileSizeBytes": 85611151,
-      "sha256": "c6adf9c785c11f18be94f9a6ecdba1c3428917e69d0042a7c63dcbc87c4b6266",
-      "releaseNotes": "Sincronização automática do catálogo a cada 60s, ao focar o app e ao reconectar à internet|Atualizações de jogos e do launcher agora aparecem sozinhas sem clicar em atualizar"
+      "latestVersion": "1.0.4",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.4/Rafz-Studio-Setup-1.0.4-x64.exe",
+      "fileSizeBytes": 85613924,
+      "sha256": "336de25eaa536e87cf07a7e0bdfd0bbf939fe90253683d6827195dd2a79698fa",
+      "releaseNotes": "Corrigido bloqueio CORS no Android que impedia o catálogo remoto de carregar novas capas e o Brasil VPN Guardian|Adicionada permissão de visibilidade do pacote com.rafz.brasilvpnguardian no Android 11+"
     }
   },
   "apps": [
