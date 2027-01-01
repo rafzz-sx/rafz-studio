@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T23:35:30.741Z",
+  "updatedAt": "2027-01-01T00:13:50.000Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -75,8 +75,8 @@
       "description": "FPS tático desenvolvido em Godot 4.8 (Forward+) com 3 missões operacionais extensas de 7 setores (Blacksite 04, Penthouse Ops e Sublevel B2, até 130m), abertura tática stealth, arsenal calibrado, vidros quebráveis, superfícies penetráveis, IA coordenada pelo SquadDirector, física realista de passos, ragdoll direcional e suporte a lobby cooperativo.",
       "accentColor": "#FF4655",
       "accentSecondary": "#FF8A65",
-      "bannerUrl": "",
-      "iconUrl": "",
+      "bannerUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/media/anti-mafia-banner.webp",
+      "iconUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/media/anti-mafia-icon.webp",
       "tags": [
         "FPS Tático",
         "CQB Co-op",
@@ -131,8 +131,8 @@
       "description": "Simulador modular de Fórmula 1 desenvolvido em Godot 4.8 (Vulkan Forward+ e Jolt Physics 3D) + Blender 5.3 com o circuito completo de Monza em escala 1:1. Pilote Ferrari SF90, Red Bull RB22 e McLaren MCL35M com câmera cockpit/halo, olhar para trás, 2 zonas oficiais de DRS, pit stop com limitador a 80 km/h, sistema de danos realista e modo Competir multiplayer.",
       "accentColor": "#FFB020",
       "accentSecondary": "#F59E0B",
-      "bannerUrl": "",
-      "iconUrl": "",
+      "bannerUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/media/f1-monza-simulator-banner.webp",
+      "iconUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/media/f1-monza-simulator-icon.webp",
       "tags": [
         "Fórmula 1",
         "Monza 1:1",
@@ -175,8 +175,8 @@
       "description": "Plataforma multiplataforma para estudo e análise de xadrez sem depender de assinatura. Conta com engine Stockfish 19 rodando localmente, importação de partidas do Chess.com, revisão lance a lance com classificação de erros e blunders, coach tático com suporte opcional a Ollama local, puzzles, repertório de aberturas, finais e partidas contra bots lendários.",
       "accentColor": "#38BDF8",
       "accentSecondary": "#818CF8",
-      "bannerUrl": "",
-      "iconUrl": "",
+      "bannerUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/media/chess-assist-banner.webp",
+      "iconUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/media/chess-assist-icon.webp",
       "tags": [
         "Stockfish 19",
         "Chess.com",
@@ -241,8 +241,8 @@
       "description": "Cliente VPN multiplataforma (Windows e Android) focado em privacidade, desempenho e visual tático de alta precisão. Conta com núcleo orbital animado (60 FPS), gráfico Bezier de velocidade em tempo real, cofre de IP com cópia em 1 clique, diretório pesquisável com filtro por país/protocolo TCP e favoritos, filtro geográfico brasileiro (prioridade São Paulo, exclusão automática do Rio de Janeiro), failover automático, proteção contra vazamento de DNS/IPv6 e Kill Switch real via Firewall no Windows e OpenVPN 3 nativo (VpnService) no Android.",
       "accentColor": "#10B981",
       "accentSecondary": "#06B6D4",
-      "bannerUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/assets/brasil-vpn-guardian-banner.svg",
-      "iconUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/assets/brasil-vpn-guardian-icon.svg",
+      "bannerUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/media/brasil-vpn-guardian-banner.webp",
+      "iconUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/media/brasil-vpn-guardian-icon.webp",
       "tags": [
         "VPN",
         "OpenVPN",
