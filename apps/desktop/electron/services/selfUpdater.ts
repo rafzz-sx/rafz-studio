@@ -184,17 +184,70 @@ export class SelfUpdaterService {
         message: `Aplicando atualização v${release.latestVersion} e reiniciando...`,
       });
 
-      // Silent NSIS update (/S) replaces files in place and auto-restarts Rafz Studio
-      const child = spawn(installerPath, ['/S'], {
-        detached: true,
-        stdio: 'ignore',
-      });
+      // NSIS ignores runAfterFinish when executed with /S on non-oneClick installers.
+      // Spawn a hidden detached PowerShell helper that waits for this process to exit,
+      // runs the silent NSIS update to completion, and then relaunches Rafz Studio.
+      const helperScriptPath = path.join(stagingDir, 'apply-self-update.ps1');
+      const helperScript = [
+        'param(',
+        '  [int]$ParentPid,',
+        '  [string]$InstallerPath,',
+        '  [string]$AppExePath',
+        ')',
+        '$ErrorActionPreference = "SilentlyContinue"',
+        '$deadline = (Get-Date).AddSeconds(15)',
+        'while ((Get-Date) -lt $deadline) {',
+        '  if (-not (Get-Process -Id $ParentPid -ErrorAction SilentlyContinue)) { break }',
+        '  Start-Sleep -Milliseconds 250',
+        '}',
+        'Start-Sleep -Milliseconds 500',
+        'Start-Process -FilePath $InstallerPath -ArgumentList "/S" -Wait -PassThru | Out-Null',
+        'Start-Sleep -Milliseconds 700',
+        '$targetExe = $AppExePath',
+        'if (-not (Test-Path -LiteralPath $targetExe)) {',
+        '  $fallback = Join-Path $env:LOCALAPPDATA "Programs\\Rafz Studio\\Rafz Studio.exe"',
+        '  if (Test-Path -LiteralPath $fallback) { $targetExe = $fallback }',
+        '}',
+        'if (Test-Path -LiteralPath $targetExe) {',
+        '  Start-Process -FilePath $targetExe',
+        '}',
+        'Remove-Item -LiteralPath $InstallerPath -Force -ErrorAction SilentlyContinue',
+        'Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue',
+        '',
+      ].join('\r\n');
+
+      fs.writeFileSync(helperScriptPath, helperScript, 'utf8');
+
+      const child = spawn(
+        'powershell.exe',
+        [
+          '-NoProfile',
+          '-NonInteractive',
+          '-WindowStyle',
+          'Hidden',
+          '-ExecutionPolicy',
+          'Bypass',
+          '-File',
+          helperScriptPath,
+          '-ParentPid',
+          String(process.pid),
+          '-InstallerPath',
+          installerPath,
+          '-AppExePath',
+          process.execPath,
+        ],
+        {
+          detached: true,
+          stdio: 'ignore',
+          windowsHide: true,
+        },
+      );
       child.unref();
 
       this.onBeforeInstallQuit();
       setTimeout(() => {
         app.quit();
-      }, 450);
+      }, 350);
 
       return this.lastStatus;
     } catch (error) {

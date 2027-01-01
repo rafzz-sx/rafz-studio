@@ -1,5 +1,7 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { AmbientBacklight, SPRING_SNAPPY } from '@rafz/shared/ui';
+import { formatBytes, formatVersion, type AppRuntimeStatus, type TransferProgress } from '@rafz/shared';
+import { AmbientBacklight, PrimaryActionCTA, SPRING_SNAPPY } from '@rafz/shared/ui';
+import { ArrowUpCircle } from 'lucide-react';
 import { useState } from 'react';
 import { AppDetailSheet } from './components/AppDetailSheet';
 import { AppShowcaseCard } from './components/AppShowcaseCard';
@@ -9,6 +11,13 @@ import { PullToRefresh } from './components/PullToRefresh';
 import { SettingsView } from './components/SettingsView';
 import { UpdatesView } from './components/UpdatesView';
 import { useMobileLauncher } from './hooks/useMobileLauncher';
+
+function getSelfUpdateStatus(progress?: TransferProgress | null): AppRuntimeStatus {
+  if (!progress) return 'update_available';
+  if (progress.phase === 'verifying') return 'verifying';
+  if (progress.phase === 'installing') return 'installing';
+  return 'downloading';
+}
 
 export default function App() {
   const launcher = useMobileLauncher();
@@ -51,6 +60,44 @@ export default function App() {
                     </p>
                   </div>
                 </div>
+
+                {launcher.selfUpdateAvailable && launcher.selfUpdateEntry && (
+                  <motion.section
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={SPRING_SNAPPY}
+                    className="space-y-3 rounded-[24px] border border-violet-400/35 bg-gradient-to-br from-violet-500/20 via-[#11131A] to-[#11131A] p-4 shadow-xl"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/25 text-violet-200">
+                        <ArrowUpCircle className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h2 className="text-sm font-bold text-[#F3F5F9]">
+                          Nova versão do Rafz Studio disponível
+                        </h2>
+                        <p className="font-mono-tech mt-0.5 text-[11px] text-[#C7CFDF]">
+                          {formatVersion(launcher.selfVersion.versionName)} →{' '}
+                          {formatVersion(launcher.selfUpdateEntry.latestVersion)} ·{' '}
+                          {formatBytes(launcher.selfUpdateEntry.fileSizeBytes)}
+                        </p>
+                      </div>
+                    </div>
+                    <PrimaryActionCTA
+                      size="mobile"
+                      status={getSelfUpdateStatus(
+                        launcher.progressByApp[launcher.selfUpdateEntry.appId],
+                      )}
+                      accentColor="#8B5CF6"
+                      targetVersion={launcher.selfUpdateEntry.latestVersion}
+                      progress={launcher.progressByApp[launcher.selfUpdateEntry.appId]}
+                      onPrimaryAction={() => void launcher.installSelfUpdate()}
+                      onCancel={() =>
+                        void launcher.cancelDownload(launcher.selfUpdateEntry!.appId)
+                      }
+                    />
+                  </motion.section>
+                )}
 
                 {launcher.androidApps.map((appEntry) => {
                   const plan = launcher.getUpdatePlan(appEntry);
