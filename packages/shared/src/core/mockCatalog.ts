@@ -182,5 +182,66 @@ export const MOCK_CATALOG: CatalogDocument = {
         },
       },
     },
+    {
+      id: 'brasil-vpn-guardian',
+      name: 'Brasil VPN Guardian',
+      category: 'tool',
+      genre: 'VPN & Privacidade • OpenVPN + Wintun',
+      tagline:
+        'Túnel OpenVPN criptografado com filtro SP/BR (sem RJ), Kill Switch real, telemetria ao vivo e Motion Design.',
+      description:
+        'Cliente VPN multiplataforma (Windows e Android) focado em privacidade, desempenho e visual tático de alta precisão com OpenVPN 3 nativo no Android.',
+      accentColor: '#10B981',
+      accentSecondary: '#06B6D4',
+      bannerUrl: ARTWORK.vpnBanner,
+      iconUrl: ARTWORK.vpnIcon,
+      tags: ['VPN', 'OpenVPN', 'Privacidade', 'SP/BR', 'Multiplataforma'],
+      featured: true,
+      platforms: {
+        windows: {
+          latestVersion: '2.0.0',
+          executableRelativePath: 'BrasilVPNGuardian.exe',
+          downloadUrl:
+            'https://github.com/rafzz-sx/rafz-studio/releases/download/brasil-vpn-guardian-v2.0.0/brasil-vpn-guardian-2.0.0-win.zip',
+          fileSizeBytes: 60471521,
+          sha256: '57085afdf96f0d920e43b42c4377c980ae20fb6d217c3cdadbef286b70cadab1',
+          preservePaths: [],
+          minOsVersion: 'Windows 10 64-bit',
+          releases: [
+            {
+              version: '2.0.0',
+              releaseDate: '2026-12-31',
+              title: 'Brasil VPN Guardian v2.0 — Redesign Motion & Motor OpenVPN 2.7',
+              highlights: [
+                'Design Tactical Obsidian com OrbitalPowerCore animado em 60 FPS.',
+                'Kill Switch real no Firewall do Windows e failover automático.',
+              ],
+            },
+          ],
+        },
+        android: {
+          latestVersion: '2.0.0',
+          versionCode: 1,
+          packageId: 'com.rafz.brasilvpnguardian',
+          downloadUrl:
+            'https://github.com/rafzz-sx/rafz-studio/releases/download/brasil-vpn-guardian-v2.0.0/brasil-vpn-guardian-2.0.0.apk',
+          fileSizeBytes: 22514679,
+          sha256: '4cd63f50bdf74f84effde27c47da6eee58eb2532572d31f080091a0ed843f12c',
+          minSdk: 24,
+          releases: [
+            {
+              version: '2.0.0',
+              versionCode: 1,
+              releaseDate: '2026-12-31',
+              title: 'Brasil VPN Guardian v2.0 Mobile — App Nativo Android',
+              highlights: [
+                'App Android nativo com OpenVPN 3 embutido (Android VpnService, sem app externo).',
+                'Diretório VPNGate com filtro Brasil SP (sem RJ), failover e proteção DNS.',
+              ],
+            },
+          ],
+        },
+      },
+    },
   ],
 };

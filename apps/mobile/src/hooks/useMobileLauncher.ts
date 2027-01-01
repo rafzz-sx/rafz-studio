@@ -149,11 +149,11 @@ export function useMobileLauncher() {
         parsedUrl.searchParams.set('t', String(Date.now()));
 
         const controller = new AbortController();
-        const timer = window.setTimeout(() => controller.abort(), 5000);
+        const timer = window.setTimeout(() => controller.abort(), 10000);
         try {
           const res = await fetch(parsedUrl.toString(), {
             signal: controller.signal,
-            headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' },
+            cache: 'no-store',
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data: unknown = await res.json();

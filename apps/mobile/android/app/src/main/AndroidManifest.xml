@@ -10,6 +10,7 @@
     <!-- Android 11+ (API 30+): visibilidade de pacotes gerenciados pelo Rafz Studio -->
     <queries>
         <package android:name="com.chessassist.app" />
+        <package android:name="com.rafz.brasilvpnguardian" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
