@@ -1,6 +1,7 @@
 import {
   formatBytes,
   formatVersion,
+  isVersionNewer,
   type AppRuntimeStatus,
   type CatalogApp,
   type DirectUpdatePlan,
@@ -76,6 +77,34 @@ export function UpdatesView({
               </p>
             </div>
           </div>
+
+          {(() => {
+            const newer = selfUpdateEntry.releases.filter((rel) =>
+              isVersionNewer(
+                rel.version,
+                selfVersion.versionName,
+                rel.versionCode,
+                selfVersion.versionCode,
+              ),
+            );
+            const notes = (newer.length > 0 ? newer : selfUpdateEntry.releases.slice(0, 1))
+              .flatMap((rel) => rel.highlights)
+              .slice(0, 4);
+            if (notes.length === 0) return null;
+            return (
+              <ul className="space-y-1 rounded-xl border border-violet-300/15 bg-black/25 px-3 py-2.5 text-[11px] leading-relaxed text-violet-100/90">
+                {notes.map((line, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-violet-300"
+                    />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            );
+          })()}
 
           <PrimaryActionCTA
             size="mobile"

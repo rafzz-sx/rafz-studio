@@ -1,5 +1,12 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { formatBytes, formatVersion, type AppRuntimeStatus, type TransferProgress } from '@rafz/shared';
+import {
+  formatBytes,
+  formatVersion,
+  isVersionNewer,
+  type AppRuntimeStatus,
+  type SelfUpdateMobileEntry,
+  type TransferProgress,
+} from '@rafz/shared';
 import { AmbientBacklight, PrimaryActionCTA, SPRING_SNAPPY } from '@rafz/shared/ui';
 import { ArrowUpCircle } from 'lucide-react';
 import { useState } from 'react';
@@ -17,6 +24,17 @@ function getSelfUpdateStatus(progress?: TransferProgress | null): AppRuntimeStat
   if (progress.phase === 'verifying') return 'verifying';
   if (progress.phase === 'installing') return 'installing';
   return 'downloading';
+}
+
+function getSelfUpdateHighlights(
+  entry: SelfUpdateMobileEntry,
+  currentVersion: { versionName: string; versionCode: number },
+): string[] {
+  const newerReleases = entry.releases.filter((rel) =>
+    isVersionNewer(rel.version, currentVersion.versionName, rel.versionCode, currentVersion.versionCode),
+  );
+  const source = newerReleases.length > 0 ? newerReleases : entry.releases.slice(0, 1);
+  return source.flatMap((rel) => rel.highlights).slice(0, 4);
 }
 
 export default function App() {
@@ -83,6 +101,26 @@ export default function App() {
                         </p>
                       </div>
                     </div>
+                    {(() => {
+                      const notes = getSelfUpdateHighlights(
+                        launcher.selfUpdateEntry,
+                        launcher.selfVersion,
+                      );
+                      if (notes.length === 0) return null;
+                      return (
+                        <ul className="space-y-1 rounded-xl border border-violet-300/15 bg-black/25 px-3 py-2.5 text-[11px] leading-relaxed text-violet-100/90">
+                          {notes.map((line, idx) => (
+                            <li key={idx} className="flex items-start gap-2">
+                              <span
+                                aria-hidden="true"
+                                className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-violet-300"
+                              />
+                              <span>{line}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      );
+                    })()}
                     <PrimaryActionCTA
                       size="mobile"
                       status={getSelfUpdateStatus(

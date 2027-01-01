@@ -187,93 +187,90 @@ export class SelfUpdaterService {
         message: `Aplicando atualização v${release.latestVersion} e reiniciando...`,
       });
 
-      // NSIS ignores runAfterFinish when executed with /S on non-oneClick installers.
-      // Spawn a hidden detached PowerShell helper that waits for all Rafz Studio processes
-      // to exit, runs the silent NSIS update to completion, verifies the updated executable,
-      // relaunches Rafz Studio in the foreground, and cleans up temporary files.
-      const helperScriptPath = path.join(stagingDir, 'apply-self-update.ps1');
+      // NSIS ignores runAfterFinish when executed with /S on non-oneClick installers,
+      // and Node.js spawn(powershell, { detached: true, windowsHide: true }) fails silently
+      // on Windows because DETACHED_PROCESS + CREATE_NO_WINDOW are incompatible in CreateProcessW.
+      // Using wscript.exe (GUI subsystem) with a UTF-16LE .vbs helper runs silently with zero
+      // console flash, waits for Rafz Studio to exit, runs NSIS /S synchronously, relaunches
+      // Rafz Studio in a normal foreground window, and deletes temporary files.
+      const helperScriptPath = path.join(stagingDir, 'apply-self-update.vbs');
       const logPath = path.join(stagingDir, 'last-self-update.log');
-      const helperScript = [
-        'param(',
-        '  [int]$ParentPid,',
-        '  [string]$InstallerPath,',
-        '  [string]$AppExePath,',
-        '  [string]$LogPath',
-        ')',
-        '$ErrorActionPreference = "SilentlyContinue"',
-        'function Log([string]$msg) {',
-        '  $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")',
-        '  Add-Content -LiteralPath $LogPath -Value "[$ts] $msg"',
-        '}',
-        'Set-Content -LiteralPath $LogPath -Value ""',
-        'Log "Starting self-update helper. ParentPid=$ParentPid Installer=$InstallerPath Target=$AppExePath"',
-        '$deadline = (Get-Date).AddSeconds(20)',
-        'while ((Get-Date) -lt $deadline) {',
-        '  $pMain = Get-Process -Id $ParentPid -ErrorAction SilentlyContinue',
-        '  $pAll = Get-Process -Name "Rafz Studio" -ErrorAction SilentlyContinue',
-        '  if (-not $pMain -and -not $pAll) { break }',
-        '  Start-Sleep -Milliseconds 250',
-        '}',
-        'Start-Sleep -Milliseconds 600',
-        'Log "Running silent NSIS installer..."',
-        '$proc = Start-Process -FilePath $InstallerPath -ArgumentList "/S" -Wait -PassThru',
-        'Log "Installer exited with code $($proc.ExitCode)"',
-        '$targetExe = $AppExePath',
-        '$waitExe = (Get-Date).AddSeconds(12)',
-        'while ((Get-Date) -lt $waitExe) {',
-        '  if (Test-Path -LiteralPath $targetExe) { break }',
-        '  $fallback = Join-Path $env:LOCALAPPDATA "Programs\\Rafz Studio\\Rafz Studio.exe"',
-        '  if (Test-Path -LiteralPath $fallback) { $targetExe = $fallback; break }',
-        '  Start-Sleep -Milliseconds 300',
-        '}',
-        'Start-Sleep -Milliseconds 500',
-        'if (Test-Path -LiteralPath $targetExe) {',
-        '  $workDir = Split-Path -Parent $targetExe',
-        '  Log "Relaunching $targetExe..."',
-        '  Start-Process -FilePath $targetExe -WorkingDirectory $workDir -WindowStyle Normal',
-        '  Start-Sleep -Milliseconds 2500',
-        '  $visible = Get-Process -Name "Rafz Studio" -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }',
-        '  if (-not $visible) {',
-        '    Log "Visible window not detected; launching via explorer.exe..."',
-        '    Start-Process -FilePath "explorer.exe" -ArgumentList ("`"" + $targetExe + "`"")',
-        '  }',
-        '  Log "Relaunch triggered successfully."',
-        '} else {',
-        '  Log "ERROR: Target executable not found after update."',
-        '}',
-        'Remove-Item -LiteralPath $InstallerPath -Force -ErrorAction SilentlyContinue',
-        'Remove-Item -LiteralPath $PSCommandPath -Force -ErrorAction SilentlyContinue',
+      const escapeVbs = (value: string) => value.replace(/"/g, '""');
+
+      const vbsScript = [
+        'Option Explicit',
+        'On Error Resume Next',
+        'Dim sh, fso, logFile, svc, procs, i, exitCode, targetExe, fallbackExe',
+        `Dim parentPid, installerPath, appExePath, logPath`,
+        `parentPid = ${process.pid}`,
+        `installerPath = "${escapeVbs(installerPath)}"`,
+        `appExePath = "${escapeVbs(process.execPath)}"`,
+        `logPath = "${escapeVbs(logPath)}"`,
+        'Set sh = CreateObject("WScript.Shell")',
+        'Set fso = CreateObject("Scripting.FileSystemObject")',
+        'Sub WriteLog(msg)',
+        '  Dim ts',
+        '  Set ts = fso.OpenTextFile(logPath, 8, True, -1)',
+        '  ts.WriteLine "[" & Now() & "] " & msg',
+        '  ts.Close',
+        'End Sub',
+        'If fso.FileExists(logPath) Then fso.DeleteFile logPath, True',
+        'WriteLog "Self-update helper started. PID=" & parentPid & " Installer=" & installerPath',
+        'Set svc = GetObject("winmgmts:\\\\.\\root\\cimv2")',
+        'For i = 1 To 40',
+        '  Set procs = svc.ExecQuery("SELECT ProcessId FROM Win32_Process WHERE ProcessId = " & parentPid & " OR Name = \'Rafz Studio.exe\'")',
+        '  If Err.Number = 0 Then',
+        '    If procs.Count = 0 Then Exit For',
+        '  Else',
+        '    Err.Clear',
+        '    Exit For',
+        '  End If',
+        '  WScript.Sleep 400',
+        'Next',
+        'WScript.Sleep 600',
+        'WriteLog "Executing silent NSIS installer..."',
+        'exitCode = sh.Run("""" & installerPath & """ /S", 0, True)',
+        'WriteLog "NSIS exited with code " & exitCode',
+        'targetExe = appExePath',
+        'fallbackExe = sh.ExpandEnvironmentStrings("%LOCALAPPDATA%") & "\\Programs\\Rafz Studio\\Rafz Studio.exe"',
+        'For i = 1 To 30',
+        '  If fso.FileExists(targetExe) Then Exit For',
+        '  If fso.FileExists(fallbackExe) Then',
+        '    targetExe = fallbackExe',
+        '    Exit For',
+        '  End If',
+        '  WScript.Sleep 400',
+        'Next',
+        'WScript.Sleep 500',
+        'If fso.FileExists(targetExe) Then',
+        '  WriteLog "Relaunching " & targetExe',
+        '  sh.CurrentDirectory = fso.GetParentFolderName(targetExe)',
+        '  sh.Run """" & targetExe & """", 1, False',
+        '  WriteLog "Relaunch command issued."',
+        'Else',
+        '  WriteLog "ERROR: Executable not found at " & targetExe',
+        'End If',
+        'If fso.FileExists(installerPath) Then fso.DeleteFile installerPath, True',
+        'fso.DeleteFile WScript.ScriptFullName, True',
         '',
       ].join('\r\n');
 
-      fs.writeFileSync(helperScriptPath, helperScript, 'utf8');
-
-      const child = spawn(
-        'powershell.exe',
-        [
-          '-NoProfile',
-          '-NonInteractive',
-          '-WindowStyle',
-          'Hidden',
-          '-ExecutionPolicy',
-          'Bypass',
-          '-File',
-          helperScriptPath,
-          '-ParentPid',
-          String(process.pid),
-          '-InstallerPath',
-          installerPath,
-          '-AppExePath',
-          process.execPath,
-          '-LogPath',
-          logPath,
-        ],
-        {
-          detached: true,
-          stdio: 'ignore',
-          windowsHide: true,
-        },
+      // Write UTF-16LE with BOM so wscript.exe natively handles any Unicode Windows paths
+      fs.writeFileSync(
+        helperScriptPath,
+        Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(vbsScript, 'utf16le')]),
       );
+
+      const wscriptPath = path.join(
+        process.env.SystemRoot || 'C:\\Windows',
+        'System32',
+        'wscript.exe',
+      );
+
+      const child = spawn(wscriptPath, ['//B', '//Nologo', helperScriptPath], {
+        detached: true,
+        stdio: 'ignore',
+      });
       child.unref();
 
       this.onBeforeInstallQuit();

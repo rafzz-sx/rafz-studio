@@ -151,9 +151,15 @@ export function SettingsModal({
                       {selfUpdateStatus.message ?? 'Atualize o launcher sem precisar baixar manualmente.'}
                     </div>
                     {selfUpdateStatus.releaseNotes && selfUpdateStatus.state === 'available' && (
-                      <div className="mt-1 text-[11px] text-violet-200/90">
-                        {selfUpdateStatus.releaseNotes}
-                      </div>
+                      <ul className="mt-1.5 space-y-0.5 text-[11px] text-violet-200/90">
+                        {selfUpdateStatus.releaseNotes
+                          .split('|')
+                          .map((s) => s.trim())
+                          .filter(Boolean)
+                          .map((line, idx) => (
+                            <li key={idx}>• {line}</li>
+                          ))}
+                      </ul>
                     )}
                   </div>
 
