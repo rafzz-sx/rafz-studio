@@ -1,19 +1,29 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T00:57:55.271Z",
+  "updatedAt": "2027-01-01T16:17:08.870Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
       "appId": "rafz-studio-mobile",
       "name": "Rafz Studio Mobile",
       "packageId": "com.rafz.studio",
-      "latestVersion": "1.0.4",
-      "versionCode": 10004,
+      "latestVersion": "1.0.5",
+      "versionCode": 10005,
       "minSdk": 24,
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.4/rafz-studio-mobile-1.0.4.apk",
-      "fileSizeBytes": 10543269,
-      "sha256": "1b8d9bbfbf4bb075507d13e682cc232fa7800975ac95c81427841cb7589b631d",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.5/rafz-studio-mobile-1.0.5.apk",
+      "fileSizeBytes": 10543225,
+      "sha256": "68c4732f2d03dfe858fb804fe5271e8940ee83195f1febd334f962ec62e90941",
       "releases": [
+        {
+          "version": "1.0.5",
+          "versionCode": 10005,
+          "releaseDate": "2027-01-01",
+          "title": "Rafz Studio Mobile v1.0.5",
+          "highlights": [
+            "Windows agora reabre o Rafz Studio automaticamente após concluir o auto-update silencioso",
+            "Card de auto-update em destaque na tela inicial do Android e reabertura automática via MY_PACKAGE_REPLACED"
+          ]
+        },
         {
           "version": "1.0.4",
           "versionCode": 10004,
@@ -68,11 +78,11 @@
       ]
     },
     "desktop": {
-      "latestVersion": "1.0.4",
-      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.4/Rafz-Studio-Setup-1.0.4-x64.exe",
-      "fileSizeBytes": 85613924,
-      "sha256": "336de25eaa536e87cf07a7e0bdfd0bbf939fe90253683d6827195dd2a79698fa",
-      "releaseNotes": "Corrigido bloqueio CORS no Android que impedia o catálogo remoto de carregar novas capas e o Brasil VPN Guardian|Adicionada permissão de visibilidade do pacote com.rafz.brasilvpnguardian no Android 11+"
+      "latestVersion": "1.0.5",
+      "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/launcher-v1.0.5/Rafz-Studio-Setup-1.0.5-x64.exe",
+      "fileSizeBytes": 85614426,
+      "sha256": "cae1277d4fc4f2028d40b94a91f9486fca25bcd7aab512e2c770dbe77caefec1",
+      "releaseNotes": "Windows agora reabre o Rafz Studio automaticamente após concluir o auto-update silencioso|Card de auto-update em destaque na tela inicial do Android e reabertura automática via MY_PACKAGE_REPLACED"
     }
   },
   "apps": [
