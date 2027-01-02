@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T12:59:31.582Z",
+  "updatedAt": "2027-01-02T12:59:41.920Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -454,10 +454,23 @@
           "versionCode": 10000,
           "packageId": "com.rafz.breu",
           "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.0.0/breu-1.0.0.apk",
-          "fileSizeBytes": 0,
-          "sha256": "",
+          "fileSizeBytes": 73670008,
+          "sha256": "dbe9b5978652cd8e1d0c738471ff31d89f75b777e94610b260080d1b18de56fe",
           "minSdk": 24,
-          "releases": []
+          "releases": [
+            {
+              "version": "1.0.0",
+              "releaseDate": "2027-01-02",
+              "title": "Lançamento Oficial BREU v1.0.0 — O Caso Álvares (Mobile)",
+              "highlights": [
+                "Versão Android sincronizada com Crossplay completo PC <-> Celular na mesma sala (protocolo v1.0.0)",
+                "UX Mobile limpa: joystick dinâmico invisível no toque (opacidade 25%), corrida automática na borda e até 4 botões discretos com ação contextual",
+                "Chat de Voz 3D por proximidade com oclusão acústica, vibração háptica em batimentos/sustos e ícone oficial do aplicativo",
+                "Todas as 3 Fases em 3 Atos (Casarão dos Álvares, Ala Psiquiátrica São Judas + Subsolo e Capela Submersa) otimizadas em Vulkan Mobile"
+              ],
+              "versionCode": 10000
+            }
+          ]
         }
       }
     }
