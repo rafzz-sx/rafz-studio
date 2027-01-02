@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T14:35:58.598Z",
+  "updatedAt": "2027-01-02T14:49:40.321Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -425,16 +425,27 @@
       "featured": true,
       "platforms": {
         "windows": {
-          "latestVersion": "1.2.0",
+          "latestVersion": "1.3.0",
           "executableRelativePath": "Breu.exe",
-          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.2.0/breu-1.2.0-win.zip",
-          "fileSizeBytes": 106791763,
-          "sha256": "3fb73b6ad157e2f5a1a414e891e17c65e16f4e42b8cfe49183a1d2dada35daea",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.3.0/breu-1.3.0-win.zip",
+          "fileSizeBytes": 107454134,
+          "sha256": "919b3640efe9fd07825b01cbd56175e66b48fbe65b68f4c256d5991288f9b5ea",
           "preservePaths": [
             "user/saves"
           ],
           "minOsVersion": "Windows 10 64-bit",
           "releases": [
+            {
+              "version": "1.3.0",
+              "releaseDate": "2027-01-02",
+              "title": "BREU v1.3.0 — Mobília, Árvores e Cenários 100% Modelados em 3D Real",
+              "highlights": [
+                "Varredura 100% contra primitivas genéricas: +17 móveis, árvores e props modelados em 3D real no Blender 5.3 em todos os 3 mapas, Pátio de Teste, Intro e Menu Principal",
+                "Fase 1 (Casarão): Piano de cauda com teclas e pedais, Lareira de pedra com lenha e brasas, Fonte seca octogonal, Estantes cheias de livros, Escrivaninhas com gavetas e latão, Mesa de jantar com castiçais, Ilha de cozinha e Quadros góticos com moldura entalhada",
+                "Fase 2 (São Judas): Balcão de recepção anos 70 com divisória de vidro trincado, Cortinas de leito drapeadas reais, Mesas metálicas industriais e Caldeira/Gerador cilíndrico com válvulas e manômetros no Subsolo",
+                "Fase 3 (Capela) e Cenários: Bancos de madeira góticos, Altar de pedra esculpido com toalha e velas, Lápides góticas com cruz, Postes de ferro forjado com lanterna e Árvores mortas retorcidas com raízes e galhos"
+              ]
+            },
             {
               "version": "1.2.0",
               "releaseDate": "2027-01-02",
