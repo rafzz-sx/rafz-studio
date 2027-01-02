@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T14:32:52.803Z",
+  "updatedAt": "2027-01-02T14:35:58.598Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -474,14 +474,26 @@
           ]
         },
         "android": {
-          "latestVersion": "1.1.0",
-          "versionCode": 10100,
+          "latestVersion": "1.2.0",
+          "versionCode": 10200,
           "packageId": "com.rafz.breu",
-          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.1.0/breu-1.1.0.apk",
-          "fileSizeBytes": 125851724,
-          "sha256": "389491696a0965f79aab524792ff2daee4470bd2aa55fa3c0672b6a2c168f21b",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.2.0/breu-1.2.0.apk",
+          "fileSizeBytes": 126411580,
+          "sha256": "6933bf717bca9eb190cc6a7c56b44c42fb6188960d5a0ef043e367b90087588f",
           "minSdk": 24,
           "releases": [
+            {
+              "version": "1.2.0",
+              "releaseDate": "2027-01-02",
+              "title": "BREU v1.2.0 — Itens 3D Realistas (Lanterna, Cartas, Relíquias e Props)",
+              "highlights": [
+                "Lanterna Tática 3D realista em 1ª pessoa com luva tática e 5 dedos abraçando o corpo + lente reativa (Branco/UV/Desligada)",
+                "Cartas 3D reais onduladas com textura manuscrita + novo Leitor de Carta em papel envelhecido (fecha com Botão Voltar, botão fechar ou toque fora)",
+                "Relicário Gótico, Cartão Magnético São Judas, Painel de Contenção, Garrafa, Cadeira Colonial e Bandeja Cirúrgica 100% modelados em 3D (0 blocos crus)",
+                "Sincronizado em protocolo Crossplay v1.2.0 com PC Windows"
+              ],
+              "versionCode": 10200
+            },
             {
               "version": "1.1.0",
               "releaseDate": "2027-01-02",
