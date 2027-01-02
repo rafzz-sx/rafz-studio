@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T14:18:56.904Z",
+  "updatedAt": "2027-01-02T14:19:11.344Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -463,14 +463,27 @@
           ]
         },
         "android": {
-          "latestVersion": "1.0.0",
-          "versionCode": 10000,
+          "latestVersion": "1.1.0",
+          "versionCode": 10100,
           "packageId": "com.rafz.breu",
-          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.0.0/breu-1.0.0.apk",
-          "fileSizeBytes": 73670008,
-          "sha256": "dbe9b5978652cd8e1d0c738471ff31d89f75b777e94610b260080d1b18de56fe",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.1.0/breu-1.1.0.apk",
+          "fileSizeBytes": 125851724,
+          "sha256": "389491696a0965f79aab524792ff2daee4470bd2aa55fa3c0672b6a2c168f21b",
           "minSdk": 24,
           "releases": [
+            {
+              "version": "1.1.0",
+              "releaseDate": "2027-01-02",
+              "title": "BREU v1.1.0 — Refatoração 3D Real, Auditoria Mobile, Chuva Realista e Dublagem PT-BR",
+              "highlights": [
+                "Modelos 3D orgânicos contínuos reais (.glb, 15k–16.4k tris LOD0) para 4 Agentes, 3 Entidades e Van sincronizados em Crossplay v1.1.0",
+                "Auditoria Mobile Android (16:9, 19.5:9 e 20:9): Safe Area contra notch/gestos, alvos >=48dp e multi-touch real sem conflito com a HUD",
+                "Permissão RECORD_AUDIO com fallback seguro, botão Voltar nativo mapeado e UIManager exclusivo sem sobreposição",
+                "Chuva realista finíssima, dublagem PT-BR com filtro de rádio na Intro/Briefings e gravações reais CC0",
+                "Bloqueio de 90 dias (3 meses) no Username + correções de cliques vazando em Splash/Intro/Loading e debounce anti-spam"
+              ],
+              "versionCode": 10100
+            },
             {
               "version": "1.0.0",
               "releaseDate": "2027-01-02",
