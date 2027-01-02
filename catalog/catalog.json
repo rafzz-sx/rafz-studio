@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T22:18:50.137Z",
+  "updatedAt": "2027-01-02T12:59:31.582Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -402,6 +402,62 @@
               "versionCode": 1
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "breu",
+      "name": "BREU",
+      "category": "game",
+      "genre": "Terror Co-op Crossplay • Godot 4.8",
+      "tagline": "Terror cooperativo Crossplay (PC + Android) com Voz 3D, 3 fases em 3 atos e Diretor de Sustos.",
+      "description": "Jogo de terror cooperativo Crossplay (1 a 4 jogadores, PC + Android na mesma sala) desenvolvido em Godot 4.8 (Vulkan Mobile + Jolt Physics 3D). Viva o arco investigativo 'O Caso Álvares' em 3 mapas arquitetônicos com 3 atos: Casarão dos Álvares (A Noiva), Ala Psiquiátrica São Judas (O Observador) e Capela Submersa (O Sacerdote). Inclui Menu 3D vivo na van, amigos por Username#TAG, convites in-game, Chat de Voz 3D com oclusão acústica, 5 abas de configurações e o susto assinatura Espiada Horizontal na Porta.",
+      "accentColor": "#D89E4A",
+      "accentSecondary": "#A82424",
+      "bannerUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/media/breu-banner.webp",
+      "iconUrl": "https://raw.githubusercontent.com/rafzz-sx/rafz-studio/main/catalog/media/breu-icon.webp",
+      "tags": [
+        "Terror Co-op",
+        "Crossplay PC + Android",
+        "Voz 3D",
+        "Godot 4.8"
+      ],
+      "featured": true,
+      "platforms": {
+        "windows": {
+          "latestVersion": "1.0.0",
+          "executableRelativePath": "Breu.exe",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.0.0/breu-1.0.0-win.zip",
+          "fileSizeBytes": 54740719,
+          "sha256": "0217c47f1c576a93d27aded4b5d182aa3a2575bb99184084b9ccaad87f6258e7",
+          "preservePaths": [
+            "user/saves"
+          ],
+          "minOsVersion": "Windows 10 64-bit",
+          "releases": [
+            {
+              "version": "1.0.0",
+              "releaseDate": "2027-01-02",
+              "title": "Lançamento Oficial BREU v1.0.0 — O Caso Álvares",
+              "highlights": [
+                "Terror cooperativo Crossplay (PC + Android) com salas BR-XXXX, lista de amigos Username#TAG, convites in-game e navegador público",
+                "Chat de Voz 3D por proximidade com oclusão acústica atrás de paredes/portas, controle individual na pausa e detecção de gritos pela IA",
+                "3 Fases em 3 Atos: Casarão dos Álvares (A Noiva), Ala Psiquiátrica São Judas + Subsolo (O Observador) e Capela Submersa (O Sacerdote)",
+                "Esqueleto anatômico completo (dedos dos pés à cabeça), Foot IK, Ragdoll, dobradiças físicas e susto assinatura Espiada Horizontal na Porta",
+                "Menu 3D vivo na van, Intro cinemática pulável, 5 abas completas de configurações e artes oficiais em todas as fases"
+              ]
+            }
+          ]
+        },
+        "android": {
+          "latestVersion": "1.0.0",
+          "versionCode": 10000,
+          "packageId": "com.rafz.breu",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.0.0/breu-1.0.0.apk",
+          "fileSizeBytes": 0,
+          "sha256": "",
+          "minSdk": 24,
+          "releases": []
         }
       }
     }
