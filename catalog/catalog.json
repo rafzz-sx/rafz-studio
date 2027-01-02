@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T14:49:40.321Z",
+  "updatedAt": "2027-01-02T14:49:54.430Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -485,14 +485,25 @@
           ]
         },
         "android": {
-          "latestVersion": "1.2.0",
-          "versionCode": 10200,
+          "latestVersion": "1.3.0",
+          "versionCode": 10300,
           "packageId": "com.rafz.breu",
-          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.2.0/breu-1.2.0.apk",
-          "fileSizeBytes": 126411580,
-          "sha256": "6933bf717bca9eb190cc6a7c56b44c42fb6188960d5a0ef043e367b90087588f",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.3.0/breu-1.3.0.apk",
+          "fileSizeBytes": 127091306,
+          "sha256": "9fe790cbe2bf875c94a4142413c949c8c14161f0ec10aaecc969be4c55bcccbb",
           "minSdk": 24,
           "releases": [
+            {
+              "version": "1.3.0",
+              "releaseDate": "2027-01-02",
+              "title": "BREU v1.3.0 — Mobília, Árvores e Cenários 100% Modelados em 3D Real",
+              "highlights": [
+                "Varredura 100% contra primitivas genéricas: +17 móveis, árvores e props modelados em 3D real no Blender 5.3 otimizados para Mobile",
+                "Piano de cauda, Lareira com brasas, Fonte de pedra, Estantes com livros, Escrivaninhas, Mesa de jantar, Quadros góticos, Balcão hospitalar, Cortinas drapeadas, Caldeira industrial, Bancos de igreja, Altar, Lápides, Postes de ferro e Árvores retorcidas",
+                "Sincronizado em protocolo Crossplay v1.3.0 com PC Windows"
+              ],
+              "versionCode": 10300
+            },
             {
               "version": "1.2.0",
               "releaseDate": "2027-01-02",
