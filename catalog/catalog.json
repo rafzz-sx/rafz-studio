@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T14:19:11.344Z",
+  "updatedAt": "2027-01-02T14:32:52.803Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -425,16 +425,27 @@
       "featured": true,
       "platforms": {
         "windows": {
-          "latestVersion": "1.1.0",
+          "latestVersion": "1.2.0",
           "executableRelativePath": "Breu.exe",
-          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.1.0/breu-1.1.0-win.zip",
-          "fileSizeBytes": 106240081,
-          "sha256": "390bf4f7eb5b8bb22ab4b1c555e0c583b2250d73da7d81d71b7ac40ee4117f9c",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.2.0/breu-1.2.0-win.zip",
+          "fileSizeBytes": 106791763,
+          "sha256": "3fb73b6ad157e2f5a1a414e891e17c65e16f4e42b8cfe49183a1d2dada35daea",
           "preservePaths": [
             "user/saves"
           ],
           "minOsVersion": "Windows 10 64-bit",
           "releases": [
+            {
+              "version": "1.2.0",
+              "releaseDate": "2027-01-02",
+              "title": "BREU v1.2.0 — Itens 3D Realistas (Lanterna, Cartas, Relíquias e Props)",
+              "highlights": [
+                "Lanterna Tática 3D realista em 1ª pessoa modelada no Blender (anéis recartilhados, dissipador, refletor parabólico, lente reativa Branco/UV/Desligada e mão com luva e 5 dedos abraçando o corpo)",
+                "Cartas e Arquivos 3D reais em folhas envelhecidas onduladas com textura manuscrita e clipe metálico + novo Leitor de Carta em papel envelhecido com fechamento imediato (ESC, E, botão ou clique fora)",
+                "Itens de Ritual e Props Físicos 100% modelados em 3D (ZERO caixas/cilindros crus): Relicário Gótico, Cartão Magnético São Judas, Painel de Contenção, Garrafa de Vidro, Cadeira Colonial e Bandeja Cirúrgica",
+                "Removidos os blocos sobrepostos em Fornalha, Disjuntores e Sinos (exibindo diretamente os modelos 3D reais) + sinalizador discreto em anel no chão da Van"
+              ]
+            },
             {
               "version": "1.1.0",
               "releaseDate": "2027-01-02",
