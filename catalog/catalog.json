@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T12:59:41.920Z",
+  "updatedAt": "2027-01-02T14:18:56.904Z",
   "publisher": "Rafz Studio",
   "selfUpdate": {
     "mobile": {
@@ -425,16 +425,29 @@
       "featured": true,
       "platforms": {
         "windows": {
-          "latestVersion": "1.0.0",
+          "latestVersion": "1.1.0",
           "executableRelativePath": "Breu.exe",
-          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.0.0/breu-1.0.0-win.zip",
-          "fileSizeBytes": 54740719,
-          "sha256": "0217c47f1c576a93d27aded4b5d182aa3a2575bb99184084b9ccaad87f6258e7",
+          "downloadUrl": "https://github.com/rafzz-sx/rafz-studio/releases/download/breu-v1.1.0/breu-1.1.0-win.zip",
+          "fileSizeBytes": 106240081,
+          "sha256": "390bf4f7eb5b8bb22ab4b1c555e0c583b2250d73da7d81d71b7ac40ee4117f9c",
           "preservePaths": [
             "user/saves"
           ],
           "minOsVersion": "Windows 10 64-bit",
           "releases": [
+            {
+              "version": "1.1.0",
+              "releaseDate": "2027-01-02",
+              "title": "BREU v1.1.0 — Refatoração 3D Real, UI/UX PC+Mobile, Chuva Realista e Dublagem PT-BR",
+              "highlights": [
+                "Modelos 3D orgânicos contínuos reais (.glb) para 4 Agentes, 3 Entidades, Van e Mesa Tática — 0 primitivas e rig 100–108 ossos",
+                "Redesign completo da UI/UX: UIManager exclusivo sem sobrepor a logo BREU, Configurações com 5 abas limpas lado a lado e Lobby sem cortes/texto vertical",
+                "Chuva realista finíssima (GPUParticles3D + respingos + asfalto molhado reflexivo + relâmpagos) substituindo os blocos azuis",
+                "Dublagem real PT-BR com filtro de rádio comunicador (ffmpeg + cliques PTT) na Intro e 3 Briefings + sons gravados reais CC0",
+                "Bloqueio de 90 dias (3 meses) para troca de Username com aviso de confirmação prévia e contador exato de dias/data",
+                "QA: bloqueio total de cliques em Splash/Intro/Loading, indicador circular 1.2s, debounce anti-spam e hierarquia ESC/foco do mouse"
+              ]
+            },
             {
               "version": "1.0.0",
               "releaseDate": "2027-01-02",
